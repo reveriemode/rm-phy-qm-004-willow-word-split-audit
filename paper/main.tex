@@ -1,0 +1,361 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+\makeatletter
+\renewcommand{\@notice}{\@float{noticebox}[b]\footnotesize\@noticestring\end@float}
+\makeatother
+
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Preparation Words Shift Early Willow Syndromes Without Biasing Fitted-DEM Splits},
+  pdfauthor={Mohammed Sameer Khan}
+}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newcommand{\pagehyphen}{-}
+\newcommand{\multipage}[1]{}
+
+\title{Preparation Words Shift Early Willow Syndromes\\Without Biasing Fitted-DEM Splits}
+
+\author{%
+  Mohammed Sameer Khan\\
+  Reverie Mode\\
+  \texttt{sameer@reveriemode.org}
+}
+
+\raggedbottom
+\emergencystretch=2.2em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Google's Willow archive stores every memory run as ten 5,000-shot blocks prepared in five complementary bitstrings (preparation words), so word-pair boundaries change state and time together. Yet recent Willow studies fit full files or use even/odd and random splits without testing unseen words. Across 364 official runs (18.2M shots) for check-qubit physics, 196 runs (9.8M shots) for fitted detector error model (DEM) splits, and 48 runs (2.4M shots) for compact neural splits, we combine noiseless enumeration, an exploratory equal-lag variance split, and matched-budget Even/Odd vs.\ Leave-One-Pair-Out (LOPO) splits. On early static checks ($2\%$ to $3\%$ of bulk detectors), word switching explains $68\%$ to $90\%$ of systematic between-block variance, whereas over full runs across all checks non-word drift and boundary shifts explain $81\%$ to nearly all variance. Across the five tested moment-based DEMs, Even/Odd and LOPO point estimates agree within $0.25\%$ pooled ($0.35\%$ per cycle on primary modes, $0.42\%$ including exploratory within-block, 95\% CIs up to $0.49\%$ and $0.82\%$), and oracle word conditioning lowers pairwise DEM error by at most $0.08\%$ (95\% CIs up to $0.24\%$). Compact anchored neural models agree within $0.6\%$, though in five of nine cells too few predictions change so equivalence could hardly have failed, and large neural decoders (AlphaQubit, GSMD) remain untested here.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Public syndrome logs from Google's 105-qubit Willow processor have become the standard hardware testbed for quantum error-correction (QEC) noise estimation and decoder benchmarking~\citep{acharya2025willow,google2024willowdata}. In a surface-code memory run, physical data qubits hold an encoded logical bit while interleaved check qubits (ancillas) measure local parity over $R$ repeated cycles. Each detector takes the parity (XOR) of two consecutive check readings, firing when an error occurs, and a decoder maps those detectors to a predicted logical flip so its accuracy is tracked by the logical error rate (LER). Each Willow file stores 50,000 shots across distances $d \in \{3, 5, 7\}$ and up to $R = 250$ cycles, used downstream to fit detector error models (DEMs)~\citep{arms2025estimating,cao2026dmle,takou2026logical} and evaluate neural or hybrid decoders~\citep{miao2026qadapt,manor2026simtoreal,lange2026modular,sayedsalehi2026gsmd}.
+
+One structural detail of the archive is rarely separated from time drift. All 420 files in \texttt{google\_105Q\_\allowbreak surface\_code\_\allowbreak d3\_d5\_d7.zip} split their 50,000 shots into ten contiguous 5,000-shot blocks initialized in five data-qubit bitstrings (\texttt{sweep\_bits}) paired with their bitwise complements, $(w_k, \bar{w}_k)$ for $k \in \{0..4\}$ over blocks $(2k, 2k+1)$ with $\bar{w}_k = \mathbf{1} \oplus w_k$ (Figure~\ref{fig:mechanism}A). Moving from block $2k+1$ to block $2k+2$ changes clock time and the prepared check-qubit bitstring together. Because $|1\rangle$ readout errors exceed $|0\rangle$ errors on superconducting qubits, switching the word changes which check qubits sit in $|1\rangle$ during early cycles. Downstream Willow studies fit DEMs on full 50,000-shot files~\citep{takou2026logical}, pool full files~\citep{arms2025estimating}, fit even shots at $d=5$ and full files at $d=7$~\citep{cao2026dmle}, or train neural decoders on random permutations~\citep{sayedsalehi2026gsmd} and 80/10/10 splits~\citep{lange2026modular}. That leaves open how much block-to-block syndrome variation comes from preparation words versus drift and whether scoring on seen words biases decoder LERs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig0_conceptual_mechanism.pdf}
+  \caption{\textbf{Willow file structure, check-qubit classes, and matched-budget splits.} \textbf{A:} All 420 files store ten 5,000-shot blocks in five complementary word pairs $(w_k, \bar{w}_k)$ spanning blocks $(2k, 2k+1)$. Both complement and word-pair boundaries advance time, while only word-pair boundaries change commuting check-qubit targets. \textbf{B:} Commuting check qubits $S_{\mathrm{comm}}$ partition into static and alternating classes, while non-commuting $S_{\mathrm{rand}}$ acts as a $t \ge 2$ control. \textbf{C:} Matched 25k-fit splits isolate in-sample overfit (\texttt{S0}), interleaved splits (\texttt{S1}, \texttt{S2}), temporal lag (\texttt{S45 LSO}), and unseen words (\texttt{S5 LOPO}).}
+  \label{fig:mechanism}
+\end{figure}
+
+We audit all 364 official memory-decay files (18.2M shots) plus 28 $R=1$ readout calibrators, retiring six $R=13$ pilot files (300k shots, Appendix~\ref{app:pilot}) and leaving 22 unused $R=13$ files across all 420 archive files. Hypotheses, margins, and configs were SHA-256 frozen locally before benchmark runs (not externally timestamped). We ask:
+\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=1pt]
+  \item \textbf{RQ1 (Word switching vs.\ drift):} How much between-block variance comes from preparation words vs.\ non-word drift in early cycles and over full runs?
+  \item \textbf{RQ2 (Split audit):} Do in-sample, even/odd, random, or local splits bias LER or per-cycle error relative to unseen-word \texttt{LOPO} and time-matched Leave-Straddle-Out (\texttt{LSO})?
+  \item \textbf{RQ3 (Word conditioning):} Under \texttt{LOPO}, how much LER do causal raw check readings or stabilizer frames recover over word-blind decoders?
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+Pairwise syndrome inversion learns DEM weights from detector correlations~\citep{spitz2018adaptive,chen2021exponential,chen2022calibrated}. Recent studies apply DEM estimation to Willow~\citep{google2024willowdata}: \citet{takou2026logical} average detector moments over the same 50,000 Willow shots subsequently decoded (using \texttt{SI1000} and reinforcement-learning hyperedge support), \citet{cao2026dmle} fit differentiable maximum-likelihood models on even shots of 10-round files at $d=5$ and all 50,000 shots at $d=7$, and \citet{arms2025estimating} pool full Willow files (dropping boundary rounds) while tracking time-series DEM drift on Google's 72-qubit chip. On simulated codes, \citet{bhardwaj2025adaptive} track drifting noise with sliding windows.
+
+For neural QEC decoding, AlphaQubit~1 and 2~\citep{bausch2024alphaqubit,senior2025alphaqubit2} reach sub-matching error rates using syndrome histories (and, in AlphaQubit~1, analog readout scores absent from Zenodo 13273331). Recent 2026 Willow studies cover frozen sim-to-real transfer without hardware fine-tuning (\texttt{QAdapt}~\citep{miao2026qadapt}), sim-to-real rank benchmarks~\citep{manor2026simtoreal}, modular graph-recurrent fine-tuning on 80/10/10 splits~\citep{lange2026modular}, and a streaming Mamba decoder (\texttt{GSMD}~\citep{sayedsalehi2026gsmd}) fine-tuned on seeded random permutations (25k/10k/15k) that approaches \texttt{Libra} in the $X$ basis at $d=7$. None separate word switching from drift or compare \texttt{LOPO} against \texttt{LSO}. We audit fitted DEMs alongside compact neural and post-decoding models, leaving AlphaQubit- and \texttt{GSMD}-scale neural decoders open for follow-up \texttt{LOPO} testing.
+
+\section{Circuit Properties and Identified Estimands}
+\label{sec:physics}
+
+\paragraph{Archive layout and three XZZX circuit properties.}
+Willow runs rotated XZZX surface-code memory circuits~\citep{bonilla2021xzzx,acharya2025willow}. Inspecting all 420 Zenodo 13273331 files (14 patches: nine at $d=3$, four at $d=5$, one at $d=7$, two bases, 15 durations $R \in \{1, 10, 13, 30, \ldots, 250\}$) confirms ten contiguous 5,000-shot blocks forming five complement pairs $(w_k, \bar{w}_k)$. Across durations of the same patch and basis, word pairs repeat $13.70\%$ of the time at $d=3$ ($2^9$ words) and $0.00\%$ at $d=5, 7$. We assume archive shot order reflects acquisition order. Noiseless \texttt{Stim}~\citep{gidney2021stim} enumeration across all 14 patches and both bases, paired with first-order XOR algebra, yields three properties (Figure~\ref{fig:mechanism}B):
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Three check-qubit classes:} Half of the $M = d^2 - 1$ checks commute with preparation ($S_{\mathrm{comm}}$) and have deterministic ideal bits $y_a^{(t)}(w_k) \in \{0, 1\}$. Across every distance $d$, $S_{\mathrm{comm}}$ splits into $(d-1)$ weight-2 static boundary checks, $(d-1)$ weight-4 alternating inner-boundary checks (flipping $0, 1, 0, 1$ each cycle), and $(d-1)(d-3)/2$ weight-4 static interior checks: counts $(2, 2, 0)$ at $d=3$, $(4, 4, 4)$ at $d=5$, and $(6, 6, 12)$ at $d=7$. The other half ($S_{\mathrm{rand}}$) collapse randomly at $t=0$.
+  \item \textbf{Complement invariance:} Preparing $\bar{w}_k$ instead of $w_k$ flips the initial logical bit $\ell_0$. Every commuting check qubit still follows the same ideal sequence across all $R$ cycles, $y_a^{(t)}(\bar{w}_k) = y_a^{(t)}(w_k)$. After round $0$, every data qubit has $\langle Z_q \rangle = 0$ and $|11\rangle$ occupancy $1/4$ for any word, so $\sigma_{\mathrm{comp}}^2 = 0$ for $t \ge 1$.
+  \item \textbf{Damped readout and reset contrasts:} Let $\Delta R = \epsilon_1 - \epsilon_0$ and $\Delta T = \tau_1 - \tau_0$ denote $|1\rangle$-minus-$|0\rangle$ readout and reset asymmetry. Initial parity (word lock) decays as $\lambda_a^t = (1 - 2\rho_a)^t$. A static detector $D_{a,t} = M_{a,t} \oplus M_{a,t-1}$ reads the same bit twice, shifting its marginal rate by $\approx 2(\Delta R + \Delta T)(1-2g)\lambda_a^{t-1}$ and time-like edge $P(D_{a,t}=1, D_{a,t+1}=1)$ by $S_a \approx \overline{\lambda_a^t}(1-2g)^2(\Delta R + \Delta T)$. An alternating check reads one $|0\rangle$ and one $|1\rangle$ per pair, so marginal contrast vanishes for $t \ge 2$ (leaving $-\Delta T$ at $t=1$) while its time-like edge oscillates by $A_a \approx \overline{\lambda_a^t}(1-2g)^2(\Delta R - \Delta T)$. Matching check weight separates damped readout $(S+A)/2$ from reset $(S-A)/2$.
+\end{enumerate}
+
+\paragraph{Drift-immune RQ1 estimators and exploratory Property-2 variance split.}
+Because random-walk drift causes false positives in block ANOVA, we use two drift-immune estimators. First, at each of the four word-pair boundaries $k \in \{0..3\}$ (adjacent 2,500-shot halves), we subtract the mean jump of unchanged checks ($\Delta y_{a,k} = 0$) to cancel additive batch shifts, fit the denominator-weighted slope $\hat{\beta}$ on $\Delta y_{a,k} \in \{-1, +1\}$, and compute exact $p$-values via 10,000 word re-randomizations over $\mathbb{F}_2^{(d^2-1)/2}$ with hardware shots fixed. Second, as an exploratory post-audit upgrade to our pre-specified equal-lag estimator, splitting each 5,000-shot block into two 2,500-shot halves gives three equal-lag squared-jump averages: 10 intra-block jumps ($\mathbb{E}[J_{\mathrm{int}}] = \mu_0$, drift plus shot noise), 5 complement jumps ($\mathbb{E}[J_{\mathrm{comp}}] = \mu_0 + \sigma_{\mathrm{bd}}^2$ under Property~2 since $\sigma_{\mathrm{comp}}^2 = 0$ for $t \ge 1$), and 4 word-pair jumps ($\mathbb{E}[J_{\mathrm{pair}}] = \mu_0 + 2\sigma_{\mathrm{stab}}^2 + \sigma_{\mathrm{bd}}^2$). Those two contrasts identify both unknowns without assuming zero boundary drift: $\hat{\sigma}_{\mathrm{bd}}^2 = J_{\mathrm{comp}} - J_{\mathrm{int}}$ and $\hat{\sigma}_{\mathrm{stab}}^2 = (J_{\mathrm{pair}} - J_{\mathrm{comp}})/2$. Subtracting shot noise via split-half cross-products isolates systematic between-block variance $\widehat{V}_{\mathrm{sys}}^{\mathrm{blocks}}$, which partitions symmetrically into \textbf{identified word share} $\frac{8}{9}\hat{\sigma}_{\mathrm{stab}}^2 / \widehat{V}_{\mathrm{sys}}^{\mathrm{blocks}}$ and \textbf{non-word drift plus boundary share} $1 - \text{word share}$ (summing to $100\%$, with 10,000-draw config-bootstrap 95\% CIs).
+
+\section{Matched-Budget Splits, Decoders, and Statistical Inference}
+\label{sec:methods}
+
+\paragraph{Split ladder and decoder suite.}
+Every primary out-of-sample split fits on 25,000 shots (20k train plus 5k validation for neural models) and scores all 50,000 shots out-of-fold (Figure~\ref{fig:mechanism}C). We test in-sample (\texttt{S0-50k}, \texttt{S0-25k}), \texttt{S1 Even/Odd}, \texttt{S2 Random-Perm}, \texttt{S3 Intra-Block}, Leave-Complement-Out (\texttt{S4 LCO}), time-matched Leave-Straddle-Out (\texttt{S45 LSO}, holding out contiguous 10k-shot straddle pairs $\{1,2\} \ldots \{9,0\}$ that share words with training, plus a 4-fold contiguous check dropping $\{9,0\}$), and unseen-word Leave-One-Pair-Out (\texttt{S5 LOPO-25k}, holding out $\{0,1\} \ldots \{8,9\}$, with zero word overlap at $d=5, 7$, while $12/234$ $d=3$ files randomly repeat a pair inside one file, including $7/126$ Tier~A and $0/48$ neural configs, and dropping those $7$ moves $d=3$ shifts by $\le 0.015$ pp pooled and $\le 0.05$ pp per cycle on primary modes, or $0.11$ pp on exploratory \texttt{A1-Pair-WB}), plus chronological and midpoint checks (Appendix~\ref{app:extended}). All models are compared against \texttt{PyMatching 2.4.0}~\citep{higgott2025sparse,higgott2023improved} minimum-weight perfect matching in 1-pass (\texttt{MWPM-1p}) and 2-pass correlated (\texttt{MWPM-2p}) modes on Willow's circuit-level \texttt{SI1000} prior, plus Google's shipped \texttt{Corr-SI1000} (\texttt{correlated\_\allowbreak matching} on \texttt{SI1000}) and \texttt{Libra-RL} (\texttt{libra} with reinforcement-learning \texttt{RL} priors fitted on \texttt{r13}).
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Tier A (Syndrome-estimated DEMs, 196 configs, $R \in \{10..250\}$, 9.8M shots):} Pairwise Spitz-Chen inversion~\citep{spitz2018adaptive} in cycle-resolved mixture (\texttt{A1-Pair-Mix}), within-block (\texttt{A1-Pair-WB}, exploratory), and time-averaged (\texttt{A2-Pair-Avg}) modes, plus 4$\to$3$\to$2$\to$1 Walsh-Hadamard hyperedge-peeled DEMs retaining \texttt{SI1000} decompositions for 2-pass matching (\texttt{A1-Hyp}, \texttt{A2-Hyp}). \texttt{Tier A-Local} fits 2,500-shot per-block pairwise DEMs across same-block \texttt{Even/Odd} (blocks $1..8$), complements, and adjacent unseen pairs.
+  \item \textbf{Tier B (Compact neural decoders, 48 configs, $R \in \{10..90\}$, 2.4M shots):} \texttt{B-Guided} is a time-shared gated recurrent unit (\texttt{GRU}, $D=64$, no round embeddings) anchored to frozen \texttt{MWPM-2p} via the signed 2-boundary complementary gap~\citep{gidney2025yoked} and matching vote, logging overrides (flips) vs.\ \texttt{MWPM-2p}. Six synthetic-pretrained models fine-tune per fold (160 steps, val from step $\ge 40$, 3 seeds on 12/48 configs, 1 on 36). We add multi-round \texttt{B2} (three pilot patches at $R \in \{10..90\}$, filtering 12,500 reused $d=3/Z$ shots) and standalone \texttt{B0} (\texttt{GRU}, $D=128$, 12 $d=3$ configs, 600k shots).
+  \item \textbf{Tier C (Cycle-indexed post-decoders, 48 configs):} Cycle-indexed logistic (\texttt{C1-Logistic}) and 2-layer residual MLP (\texttt{C2-MLP}, $H=64$) on the \texttt{MWPM-2p} anchor.
+\end{itemize}
+
+\paragraph{Causal conditioning (RQ3) and statistical inference.}
+Under 5-fold \texttt{LOPO}, we compare \textbf{Rung 0} (word-blind), \textbf{Rung 1} (causal raw check bits $M_{a,0..R-1}$ with terminal $t=R$ data masked: 112 pairwise DEM configs and 24 \texttt{Co-GRU} configs), and \textbf{Rung 2} (controller stabilizer frames $y_a^{(t)}$, frame-only and raw+frame, unit-tested for complement invariance and zero logical leakage). Per-cycle error $\varepsilon_{\mathrm{MLE}}$ fits $p(R) = \frac{1}{2}[1 - F_0(1-2\varepsilon)^R]$ via exact Binomial MLE per $(\text{patch}, \text{basis})$ with $F_0 \le 1$ clamping (binding at $\hat{F}_0=1.0$ on $27/28$ to $28/28$ fitted DEM and \texttt{PyMatching} curves and $22/28$ to $25/28$ shipped priors, with unconstrained checks in Appendix~\ref{app:extended}), averaged unweighted across patch-bases. Half-lives use signal-squared-weighted ($w_t = \hat{\beta}_t^2$) log-linear fits over $t \in [1, 20]$ ($R \ge 30$). All split shifts use symmetric log-ratios $100 \ln(\mathrm{LER}_A / \mathrm{LER}_B)$ (simple percentages appear only for model-vs-baseline accuracy gaps). Uncertainty uses config-stratified block bootstraps ($B=10{,}000$, and $B=2{,}000$ for paired $\Delta\varepsilon_{\mathrm{MLE}}$) with exact Rao-Wu $\sqrt{n/(n-1)}$ small-stratum scaling~\citep{rao1988resampling} ($\sqrt{5/4}$ on 5-pair splits, $\sqrt{4/3}$ on 4-pair local splits), single-seed variance propagation onto the 36 single-seed \texttt{B-Guided} configs, Student-$t_8$ CIs at $R=10, d=7$, two one-sided equivalence tests (TOST~\citep{schuirmann1987comparison,lakens2017equivalence}) against $\pm 1.5\%$ ($d=3, 5$) and $\pm 2.5\%$ ($d=7$) with Holm control~\citep{holm1979simple}, Webb cluster checks~\citep{webb2023reworking}, and cross-duration clustering checks~\citep{bengio2004no}. Pre-specified versus exploratory items are tracked in Appendix~\ref{app:provenance}.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Early Word Shifts, Readout Dominance, and Full-Run Drift}
+\label{sec:rq1}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_word_vs_clock_physics.pdf}
+  \caption{\textbf{Physical audit across all 364 Willow benchmark configs (18.2M shots).} \textbf{A:} Early-bulk ($t \in [1, 10]$) static vs.\ alternating slopes (95\% re-randomization CIs) plus the 24-qubit role-switching control ($24/24$ positive). \textbf{B:} Exponential word-lock decay ($t_{1/2}$ from weighted log-linear fit on $t \in [1, 20]$). \textbf{C:} Exploratory Property-2 pure word share with 95\% config-bootstrap CIs (non-word drift plus boundary share $= 100\% - \text{word share}$), contrasting early static checks ($1.9\%$ to $2.9\%$ of bulk detectors) against full-run all-ancilla bulk rounds ($t \in [2, R-1]$). \textbf{D:} Log-scale equal-lag jump ratios for switched vs.\ unchanged static checks and exploratory $S_{\mathrm{rand}}$ $t=1$ vs.\ $t \ge 2$ controls.}
+  \label{fig:rq1}
+\end{figure}
+
+Changing the preparation word lifts early-round firing rates on static check qubits by just over one percentage point at every code distance, while alternating check qubits stay near zero (Table~\ref{tab:rq1}, Figure~\ref{fig:rq1}A). Exact word re-randomization confirms positive static contrasts at all three distances (Holm $p = 0.0003$), all 14 physical patches are positive (Webb cluster $p = 0.0007$ at $d=3$ and $p = 0.0127$ at $d=5$, Appendix~\ref{app:extended}), and removing cosmic-ray bursts ($6\times\text{MAD}$, $0.04\%$ to $0.13\%$ of shots) moves slopes by at most $0.002$ pp. Alternating checks stay at least $14.9\times$ to $21.4\times$ smaller, though their 95\% CIs ($[-0.002, +0.073]$ at $d=3$ and $[-0.067, +0.052]$ at $d=7$) miss the $\pm 0.05$ pp equivalence bound, passing Holm TOST only at $d=5$ ($[-0.020, +0.047]$, $p = 0.0432$). Across the 24 physical qubits switching between static and alternating roles across patches or bases, all 24 show higher static contrast when denominator-weighted ($+0.988$ vs.\ $+0.030$ pp, minimum gap $+0.115$ pp, and $23/24$ positive unweighted).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Word-switching physics vs.\ full-run drift across all 364 Willow configs (234 at $d=3$, 104 at $d=5$, 26 at $d=7$, 18.2M shots).} Sw, Un: equal-lag jump ratios $J/J_{\mathrm{int}}$ on switched ($|\Delta y|=1$) vs.\ unchanged ($\Delta y=0$) static checks. Early static checks ($t \in [1, 10]$) cover $1.92\%, 2.56\%, 2.88\%$ of $(R-1)(d^2-1)$ bulk detectors. Exploratory Property-2 pure word share uses $\hat{\sigma}_{\mathrm{stab}}^2 = (J_{\mathrm{pair}} - J_{\mathrm{comp}})/2$ (full-run window $t \in [2, R-1]$, non-word drift plus boundary $= 100\% - \text{word share}$, 95\% config-bootstrap CIs).}
+  \label{tab:rq1}
+  \setlength{\tabcolsep}{2.0pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+    \toprule
+    $d$ & Static $\hat{\beta}$ [95\% CI] & Alt $\hat{\beta}$ & Sw, Un & Early Word [95\% CI] & Full Drift+Bd [95\% CI] & $t_{1/2}$ \\
+    & (pp) & (pp) & ($J/J_{\mathrm{int}}$) & (early static \%) & (full-run all \%) & (rds) \\
+    \midrule
+    $3$ & $+1.409$ $[+1.318, +1.504]$ & $+0.035$ & $35.2\times,\ 1.48\times$ & $89.6$ $[79.6, 98.9]$ & $81.1$ $[67.4, 92.9]$ & $12.1$ \\
+    $5$ & $+1.080$ $[+1.018, +1.143]$ & $+0.013$ & $13.5\times,\ 1.26\times$ & $75.8$ $[59.2, 91.6]$ & $88.0$ $[57.5, 120.0]$ & $9.2$ \\
+    $7$ & $+1.072$ $[+0.993, +1.151]$ & $-0.008$ & $12.3\times,\ 1.73\times$ & $67.6$ $[40.9, 92.3]$ & $112.8$ $[71.6, 150.6]$ & $8.4$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Readout asymmetry drives nearly all of this early contrast once check weight is matched, and word lock decays within roughly ten cycles (Figure~\ref{fig:rq1}B). Pooling all static checks against weight-4 alternating checks yields damped effective contrasts $(S+A)/2 = +0.533, +0.455, +0.483$ pp and $(S-A)/2 = +0.170, +0.071, +0.049$ pp, smaller than undamped round-0 contrasts ($+0.767, +0.702, +0.754$ pp) because word lock attenuates by $\overline{\lambda_a^t} \approx 0.70$ over rounds $1..10$ (separate 28-config $R=1$ readout calibrators average $+1.278$ pp across 36 shared qubits under single-cycle readout, $r = 0.210$, $p = 0.22$). Weight-2 boundary static checks carry roughly twice the early contrast of weight-4 interior checks ($+1.431$ vs.\ $+0.727$ pp at $d=5$, $+1.623$ vs.\ $+0.809$ pp at $d=7$). Matching check weight strictly on weight-4 checks removes that decay confound: at $d=5$ and $d=7$, $S_{w4}$ ($+0.352, +0.407$ pp) matches $A_{w4}$ ($+0.384, +0.434$ pp), yielding damped readout contrasts $+0.368, +0.420$ pp and near-zero reset contrasts $-0.016, -0.013$ pp.
+
+Between-block variance splits cleanly by window under our exploratory Property-2 decomposition (Figure~\ref{fig:rq1}C, Table~\ref{tab:rq1}). Inside the early-static slice ($1.92\%$ to $2.88\%$ of bulk detectors), switched checks ($|\Delta y|=1$) jump $12.3\times$ to $35.2\times$ baseline versus $1.26\times$ to $1.73\times$ when unchanged, and Property-2 attributes $67.6\%$ to $89.6\%$ of systematic between-block variance to word switching. Over full bulk runs ($t \in [2, R-1]$, excluding the round-1 transient), word lock fades past cycle 10 while drift accumulates (lag-1 autocorrelation $+0.0291, +0.0474, +0.0597$). Holding the check set fixed on static checks gives full-run word shares of $56.0\%, 34.8\%, 8.5\%$, while all checks drop to $18.9\%, 12.0\%, -12.8\%$, leaving $81.1\%, 88.0\%, 112.8\%$ (noise around $100\%$) to non-word drift and boundary shifts (pre-specified estimator: $67.7\%, 67.7\%, 86.9\%$ after stabilizer variance, or $51.0\%, 42.2\%, 54.5\%$ after complement variance, growing with depth, Appendix~\ref{app:extended}). Finally, exploratory checks on $S_{\mathrm{rand}}$ reveal a localized round-1 anomaly verified in Google's shipped \texttt{detection\_events.b8} and \texttt{circuit\_ideal.stim} ($0$ conversion or noiseless \texttt{Stim} mismatches, Figure~\ref{fig:rq1}D): $S_{\mathrm{rand}}$ is a clean control at $t \ge 2$ ($1.40\times$ to $1.83\times$), whereas pooled $t=1$ jumps spike to $29.4\times, 68.1\times, 44.0\times$ (median config $1.40\times, 2.39\times, 18.11\times$) from a few qubits like $(5,11)$ in $d=7/Z$ ($79.87\%$ vs.\ $20.69\%$, Appendix~\ref{app:extended}). Excluding $t=1$ restores $S_{\mathrm{rand}}$ as a drift control.
+
+\subsection{RQ2: Fitted-DEM Split Clearance, Per-Cycle Checks, and Neural Ceilings}
+\label{sec:rq2}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_split_leakage_audit.pdf}
+  \caption{\textbf{Rao-Wu split-leakage audit across all decoder tiers and distances.} \textbf{A:} Paired 5-pair block-bootstrap 95\% CIs (Rao-Wu $\sqrt{5/4}$-scaled, with single-seed variance added for \texttt{B-Guided}) for $100 \ln(\mathrm{LER}_{\mathrm{LOPO}} / \mathrm{LER}_{\mathrm{Even/Odd}})$. All 21 primary cells pass Holm TOST inside the shaded bands ($\pm 1.5\%$ at $d=3, 5$ and $\pm 2.5\%$ at $d=7$). Five individual cells marked $^{\ddagger}$ sit at or below the TOST margin by flip count against \texttt{MWPM-2p}. \textbf{B:} Matched 25k-fit split ladder at $d=7$ contrasting \texttt{C2-MLP} in-sample drop (\texttt{S0} $\to$ \texttt{S1}) against flat out-of-sample curves.}
+  \label{fig:split}
+\end{figure}
+
+Two structural facts bound how much a word-blind DEM can shift between \texttt{Even/Odd} and \texttt{LOPO}. Each \texttt{LOPO} training fold already spans four of five random words, so every commuting check bit appears in training with probability $15/16$, and our RQ3 oracle check (Section~\ref{sec:rq3}) finds a pairwise word-conditioning point gain of at most $0.08\%$ (95\% CIs up to $0.24\%$). Any global split bias on word-blind DEMs should therefore sit near zero, which our audit confirms on both per-cycle $\varepsilon_{\mathrm{MLE}}$ and pooled LER (Figure~\ref{fig:split}A).
+
+\paragraph{Decoder accuracy on matched sets.}
+Three of five Tier~A modes are pairwise decoders trailing 2-pass \texttt{MWPM-2p} ($\varepsilon_{\mathrm{MLE}} = 0.888\%, 0.471\%, 0.241\%$ across $d=3, 5, 7$, with \texttt{A2-Pair} trailing by $+6.2\%, +35.0\%, +64.1\%$ in matched 48-config $\varepsilon_{\mathrm{MLE}}$, Figure~\ref{fig:rq3}A), whereas both hyperedge-peeled modes beat \texttt{MWPM-2p} by $2.8\%$ to $5.9\%$ and match shipped \texttt{Corr-SI1000} ($0.845\%, 0.446\%, 0.228\%$, while \texttt{r13}-fitted \texttt{Libra-RL} reaches $0.726\%, 0.354\%, 0.170\%$). \texttt{LOPO}-fitted \texttt{A2-Hyp} achieves $\varepsilon_{\mathrm{MLE}} = 0.848\%, 0.444\%, 0.232\%$ ($\Lambda_{3\to 5} = 1.912$, $\Lambda_{5\to 7} = 1.916$), beating \texttt{MWPM-1p} ($1.042\%, 0.685\%, 0.426\%$) by $18.6\%$ to $45.7\%$. On the 48 neural configs ($R \in \{10, 30, 50, 90\}$, Figure~\ref{fig:rq3}A), \texttt{B-Guided} edges past \texttt{MWPM-2p} on $18/24$ ($d=3$) and $11/16$ ($d=5$) configs, ties at $d=7$ ($4/8$), and trails shipped \texttt{Corr-SI1000} by $+4.30\%, +5.53\%, +5.02\%$ in $\varepsilon_{\mathrm{MLE}}$ ($+2.82\%, +4.31\%, +4.32\%$ in pooled LER, losing $46/48$). \texttt{C2-MLP} trails \texttt{MWPM-2p} out-of-sample by $+4.83\%, +3.31\%, +1.82\%$, and on its 12 $d=3$ configs standalone \texttt{B0} ($0.23780$) trails matched \texttt{MWPM-2p} ($0.20265$) by $+17.34\%$ and \texttt{MWPM-1p} ($0.22280$) by $+6.73\%$.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Tier A syndrome-estimated DEM split audit across 196 configs (9.8M shots: 6.3M at $d=3$, 2.8M at $d=5$, 0.7M at $d=7$).} All deltas are symmetric log-ratios ($100\ln(\text{A/B})$) with Rao-Wu $\sqrt{5/4}$-scaled 95\% CIs. All 12 pre-specified cells pass Holm TOST ($p = 0.0021$, 21-test Holm floor of $B=10{,}000$ draws, $^{\dagger}$exploratory within-block covariance). Full-file in-sample $\Delta_{\mathrm{S1/S0-50k}}$ stays within $[-0.02\%, +0.15\%]$ except \texttt{A1-Hyp} $d=7$ ($+0.55\%$).}
+  \label{tab:tier_a}
+  \setlength{\tabcolsep}{1.8pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+    \toprule
+    Mode & $d$ & $\varepsilon_{\mathrm{MLE}}$ & $k_{S5}$ / $k_{S1}$ & \texttt{S5} LER & $\Delta_{\mathrm{S5/S1}}$ [95\% CI] & $\Delta\varepsilon_{\mathrm{MLE}}$ [95\% CI] & $\Delta_{\mathrm{S5/LSO}}$ \\
+    & & (\%) & (raw errors) & & (pooled \%) & (per-cycle \%) & (\%) \\
+    \midrule
+    \texttt{A1-Pair-Mix} & 3 & $0.994$ & 2,230,232 / 2,229,920 & $0.35401$ & $+0.01$ $[-0.08, +0.10]$ & $-0.10$ $[-0.62, +0.30]$ & $+0.02$ \\
+                         & 5 & $0.643$ & 856,493 / 856,416     & $0.30589$ & $+0.01$ $[-0.09, +0.11]$ & $+0.07$ $[-0.13, +0.27]$ & $-0.04$ \\
+                         & 7 & $0.408$ & 173,422 / 173,029     & $0.24775$ & $+0.23$ $[-0.03, +0.48]$ & $+0.35$ $[-0.06, +0.77]$ & $+0.01$ \\
+    \texttt{A1-Pair-WB}$^{\dagger}$ & 3 & $0.986$ & 2,227,263 / 2,225,242 & $0.35353$ & $+0.09$ $[-0.00, +0.19]$ & $+0.42$ $[+0.04, +0.82]$ & $+0.01$ \\
+                         & 5 & $0.643$ & 856,718 / 856,571     & $0.30597$ & $+0.02$ $[-0.08, +0.12]$ & $+0.09$ $[-0.11, +0.28]$ & $-0.03$ \\
+                         & 7 & $0.408$ & 173,460 / 173,112     & $0.24780$ & $+0.20$ $[-0.08, +0.49]$ & $+0.31$ $[-0.15, +0.80]$ & $+0.05$ \\
+    \texttt{A2-Pair-Avg} & 3 & $0.992$ & 2,229,344 / 2,229,897 & $0.35386$ & $-0.02$ $[-0.11, +0.03]$ & $-0.24$ $[-0.80, +0.11]$ & $+0.09$ \\
+                         & 5 & $0.640$ & 854,945 / 854,626     & $0.30534$ & $+0.04$ $[-0.00, +0.08]$ & $+0.09$ $[-0.01, +0.17]$ & $-0.01$ \\
+                         & 7 & $0.405$ & 172,595 / 172,499     & $0.24656$ & $+0.06$ $[-0.06, +0.18]$ & $+0.13$ $[-0.08, +0.34]$ & $-0.02$ \\
+    \texttt{A1-Hyp}      & 3 & $0.852$ & 2,118,518 / 2,118,495 & $0.33627$ & $+0.00$ $[-0.06, +0.06]$ & $-0.04$ $[-0.17, +0.13]$ & $+0.02$ \\
+                         & 5 & $0.446$ & 721,195 / 721,154     & $0.25757$ & $+0.01$ $[-0.10, +0.11]$ & $+0.04$ $[-0.16, +0.23]$ & $-0.01$ \\
+                         & 7 & $0.234$ & 122,938 / 123,109     & $0.17563$ & $-0.14$ $[-0.39, +0.11]$ & $-0.19$ $[-0.57, +0.19]$ & $+0.03$ \\
+    \texttt{A2-Hyp}      & 3 & $0.848$ & 2,115,282 / 2,115,465 & $0.33576$ & $-0.01$ $[-0.04, +0.02]$ & $-0.00$ $[-0.08, +0.08]$ & $-0.01$ \\
+                         & 5 & $0.444$ & 718,885 / 718,784     & $0.25674$ & $+0.01$ $[-0.03, +0.06]$ & $+0.04$ $[-0.06, +0.14]$ & $-0.04$ \\
+                         & 7 & $0.232$ & 122,168 / 122,006     & $0.17453$ & $+0.13$ $[-0.01, +0.27]$ & $+0.18$ $[-0.02, +0.40]$ & $-0.01$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Compact neural (Tier B) and cycle-indexed (Tier C) split audit across 48 configs (2.4M shots), plus multi-round \texttt{B2} and standalone \texttt{B0} (12 $d=3$ configs, 0.6M shots).} All shifts are log-ratios (\%) with Rao-Wu 95\% CIs (plus propagated single-seed variance on \texttt{B-Guided}, where 12/48 ran 3 seeds, while \texttt{C2-MLP} and \texttt{B0} CIs reflect single-seed resampling). Matched 48-config baselines: \texttt{MWPM-2p} $= 0.24798, 0.14916, 0.09550$, \texttt{A2-Hyp} $= 0.23652, 0.14026, 0.09182$, and \texttt{Corr-SI1000} $= 0.23962, 0.14284, 0.09151$. Matched 12-config \texttt{B0} \texttt{MWPM-2p} $= 0.20265$. Five cells marked $^{\ddagger}$ override so few predictions vs.\ \texttt{MWPM-2p} that TOST could hardly have failed.}
+  \label{tab:neural}
+  \setlength{\tabcolsep}{1.8pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrrrr@{}}
+    \toprule
+    Model & $d$ & \texttt{S0-25k} & \texttt{S1} LER & \texttt{S5} LER & $\Delta_{\mathrm{S5/S1}}$ [95\% CI] & $\Delta_{\mathrm{S5/LSO}}$ & $\Delta_{\mathrm{S1/S0}}$ & Flips \\
+    & & LER & & & (log-ratio \%) & (\%) & (\%) & (Ceiling) \\
+    \midrule
+    \texttt{B-Guided}    & 3 & $0.24555$ & $0.24644$ & $0.24638$ & $-0.03$ $[-0.18, +0.13]$ & $-0.03$ & $+0.37$ & $968.6$ ($15.1\%$) \\
+                         & 5$^{\ddagger}$ & $0.14890$ & $0.14900$ & $0.14900$ & $-0.00$ $[-0.06, +0.05]$ & $+0.01$ & $+0.07$ & $54.2$ ($1.53\%$) \\
+                         & 7$^{\ddagger}$ & $0.09538$ & $0.09544$ & $0.09546$ & $+0.02$ $[-0.08, +0.13]$ & $+0.01$ & $+0.06$ & $18.3$ ($0.75\%$) \\
+    \texttt{C1-Logistic} & 3$^{\ddagger}$ & $0.24797$ & $0.24799$ & $0.24798$ & $-0.00$ $[-0.01, +0.00]$ & $+0.00$ & $+0.01$ & $2.1$ ($0.03\%$) \\
+                         & 5$^{\ddagger}$ & $0.14859$ & $0.14947$ & $0.14952$ & $+0.03$ $[-0.04, +0.11]$ & $-0.01$ & $+0.59$ & $56.0$ ($1.57\%$) \\
+                         & 7$^{\ddagger}$ & $0.09467$ & $0.09582$ & $0.09558$ & $-0.24$ $[-0.35, -0.14]$ & $+0.03$ & $+1.20$ & $9.1$ ($0.95\%$) \\
+    \texttt{C2-MLP}      & 3 & $0.22371$ & $0.26131$ & $0.25996$ & $-0.52$ $[-0.87, -0.17]$ & $+0.33$ & $+15.54$ & $5{,}958.5$ ($100\%$) \\
+                         & 5 & $0.14517$ & $0.15405$ & $0.15411$ & $+0.04$ $[-0.40, +0.49]$ & $+0.03$ & $+5.94$ & $777.8$ ($21.2\%$) \\
+                         & 7 & $0.09328$ & $0.09698$ & $0.09724$ & $+0.27$ $[-0.12, +0.70]$ & $+0.02$ & $+3.89$ & $172.1$ ($6.51\%$) \\
+    \midrule
+    \texttt{B2-MultiRd}  & 3 & n/a & $0.22804$ & $0.22783$ & $-0.09$ $[-0.25, +0.08]$ & n/a & n/a & 0\% reuse \\
+                         & 5 & n/a & $0.15252$ & $0.15244$ & $-0.05$ $[-0.13, +0.02]$ & n/a & n/a & 0\% reuse \\
+                         & 7 & n/a & $0.09544$ & $0.09539$ & $-0.04$ $[-0.12, +0.03]$ & n/a & n/a & 0\% reuse \\
+    \texttt{B0-Standal.} & 3 & n/a & $0.23914$ & $0.23780$ & $-0.56$ $[-0.91, -0.20]$ & $+0.17$ & n/a & no anchor \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Global split equivalence and neural ceilings.}
+All 21 pre-specified primary cells pass Rao-Wu Holm TOST equivalence inside $\pm 1.5\%$ ($d=3, 5$) and $\pm 2.5\%$ ($d=7$, all Holm $p = 0.0021$, Tables~\ref{tab:tier_a} and~\ref{tab:neural}, Figure~\ref{fig:split}A). Zero cells exceed the equivalence margins (all Holm $p = 1.0$), and zero show Holm-significant positive leakage under one-sided testing ($H_0: \eta \le 0$, smallest Holm $p = 0.619$ on \texttt{A2-Hyp} $d=7$). Under two-sided testing against zero shift ($H_0: \eta = 0$), \texttt{C1-Logistic} $d=7$ rejects zero negatively ($-0.24\%$, Holm $p = 0.0042$), while \texttt{C2-MLP} $d=3$ ($-0.52\%$, Holm $p = 0.072$) sits below its own random-split retraining noise (\texttt{S2} vs.\ \texttt{S1} $-1.79\%$ on core configs). Because $R \ge 130$ runs supply $57.8\%$ to $69.9\%$ of pooled Tier~A errors where LER nears $0.5$, pooled margins translate to wider per-cycle intervals ($\approx \pm 3\%$ to $\pm 5\%$). Checking per-cycle $\Delta\varepsilon_{\mathrm{MLE}}$ directly removes that concern: every primary DEM cell stays inside $[-0.24\%, +0.35\%]$ (\texttt{A2-Hyp}: $-0.00\%, +0.04\%, +0.18\%$, all 95\% CIs within $[-0.08\%, +0.40\%]$), and short-depth $R \le 50$ shifts match closely (\texttt{A2-Hyp}: $+0.03\%, +0.05\%, -0.16\%$). On exploratory \texttt{A1-Pair-WB} at $d=3$ ($\Delta\varepsilon_{\mathrm{MLE}} = +0.42\%$), one burst file (\texttt{d3\_at\_q8\_5/Z/r30}) supplies $1{,}630$ of the $2{,}021$ net error difference, and config/patch clustering leaves it non-significant ($p \ge 0.24$, Appendix~\ref{app:extended}). Multi-round \texttt{B2} and standalone \texttt{B0} ($142{,}677$ vs.\ $143{,}481$ errors) stay within $0.6\%$. However, because each overridden prediction changes at most one error, any anchored model's \texttt{S5/S1} shift is bounded by $(\overline{\text{flips}}_{S5} + \overline{\text{flips}}_{S1}) / \overline{\text{err}}_{\text{MWPM-2p}}$. In five of nine primary Table~\ref{tab:neural} cells, that ceiling sits below or right at the TOST margin (\texttt{B-Guided} $d=5, 7$: $1.53\%, 0.75\%$, and \texttt{C1-Logistic} $d=3, 5, 7$: $0.03\%, 1.57\%, 0.95\%$), so the equivalence test could hardly have failed there. Non-trivial neural equivalence rests on \texttt{B-Guided} $d=3$, \texttt{C2-MLP}, and standalone \texttt{B0}.
+
+\paragraph{In-sample, short-depth, and block-local checks.}
+Full-file in-sample DEM fitting (\texttt{S0-50k} vs.\ \texttt{S1}) changes LER by $\le +0.14\%$ on pairwise modes, $-0.02\%$ to $+0.01\%$ on \texttt{A2-Hyp}, and $+0.55\%$ on \texttt{A1-Hyp} at $d=7$, clearing full-file moment-peeling fits~\citep{takou2026logical}. Large in-sample inflation appears only on cycle-indexed \texttt{C2-MLP} ($+15.54\%, +5.94\%, +3.89\%$ log-ratio, or $+16.81\%$ simple ratio at $d=3$, Figure~\ref{fig:split}B). At $R=10, d=7$ (2 configs, $df=8$, Appendix Figure~\ref{fig:local_probe}A), unregularized \texttt{A1-Pair-Mix} shifts $+1.49\%$ ($+45$ errors, $3{,}033$ vs.\ $2{,}988$, $t_8$ CI $[+0.37, +2.62]$ crossing $+2.50\%$, Holm $p = 0.20$ across 15 $R=10$ cells), dropping to $+0.69\%$ ($+21$ errors, $[-0.37, +1.76]$, $p = 0.17$) against \texttt{LSO}, while \texttt{A1-Hyp} ($+4$ errors) and \texttt{A2-Hyp} ($-22$ errors, $-1.24\%$ $[-3.18, +0.71]$) show no positive shift (three of five modes have $t_8$ CIs crossing $\pm 2.5\%$). Per-block 2,500-shot pairwise DEMs (Table~\ref{tab:rq3}, inner blocks $1..8$) show small \texttt{Same-Block EO} optimism ($+0.10\%, +0.09\%, +0.26\%$, Rao-Wu two-sided $p = 0.0014, 0.040, 0.033$, config-clustered $p = 0.0046, 0.106, 0.080$) that vanishes against complements ($+0.04\%, -0.01\%, -0.07\%$, Rao-Wu $p \ge 0.57$, config-clustered $p \ge 0.198$). Consistent with \texttt{S6-Chrono} vs.\ \texttt{S6-NonChrono} ($+0.19\%$ on \texttt{A2-Hyp} $d=7$, Appendix~\ref{app:extended}), that tiny local bias stems from short-timescale drift rather than unseen words. Still, while 1-shot \texttt{LOPO} probes extract only $0.0065$ ($d=3$, max $0.060$, $34.6\% > 0.0065$), $0.0038$ ($d=5$, max $0.014$), and $0.0034$ ($d=7$, max $0.008$) bits per ancilla (uncorrelated with \texttt{A2-Hyp} shifts, Spearman $p \ge 0.17$), 250-shot windows classify word bits with $84.7\%, 74.6\%, 73.2\%$ accuracy ($50\%$ chance, $50.03\%$ 50-shot $S_{\mathrm{rand}}$ placebo, Figure~\ref{fig:local_probe}B).
+
+\subsection{RQ3: Causal Word Conditioning Under Strict LOPO}
+\label{sec:rq3}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_rq3_calibration_and_scaling.pdf}
+  \caption{\textbf{Matched 48-config accuracy and three-rung \texttt{LOPO} calibration.} \textbf{A:} Per-cycle $\varepsilon_{\mathrm{MLE}}$ relative to \texttt{MWPM-2p} ($0\%$ dashed line) on the exact same 48 configs ($R \in \{10, 30, 50, 90\}$). \texttt{A2-Hyp} matches shipped \texttt{Corr-SI1000}, whereas compact \texttt{B-Guided} tracks \texttt{MWPM-2p} and trails \texttt{Corr-SI1000} by $+4.30\%$ to $+5.53\%$ in $\varepsilon_{\mathrm{MLE}}$ (*\texttt{Libra-RL} uses external \texttt{r13} priors). \textbf{B:} \texttt{LOPO} log-ratio change vs.\ word-blind R0 across all five tested DEM and \texttt{Co-GRU} arms (Rao-Wu 95\% CIs).}
+  \label{fig:rq3}
+\end{figure}
+
+Giving tested decoders causal raw check readings or exact stabilizer frames yields negligible gain under \texttt{LOPO} (Figure~\ref{fig:rq3}B, Table~\ref{tab:rq3}). On 112 pairwise DEM configs (trailing \texttt{MWPM-2p} by $+6.5\%, +23.0\%, +50.1\%$ in pooled LER), causal raw checks (Rung~1) match stabilizer frames (Rung~2), lowering LER by at most $0.08\%$ at $d=3$ (95\% CIs allow gains up to $0.17\%, 0.13\%, 0.24\%$ across $d=3, 5, 7$, Rao-Wu two-sided $p = 0.051$, 6-test step-down Holm improvement $p = 0.154$) and $0.01\%$ to $0.05\%$ at $d=5, 7$. Against a secondary post-stratified word-blind baseline logged in our raw files, gains are $-0.06\%$ to $-0.17\%$ (all six Holm-significant, $p \le 0.020$, still under $0.2\%$). On 24 \texttt{Co-GRU} configs, adding raw checks, frames, or both worsens \texttt{LOPO} LER across all nine arms ($+0.02\%$ to $+0.38\%$, one-sided improvement Holm $p = 1.0$, with five of nine cells significantly worse under two-sided 9-test Holm testing, $p \le 0.042$, Figure~\ref{fig:rq3}B).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Block-local pairwise DEM audit (196 configs, inner blocks $1..8$, 2.5k fit) and \texttt{LOPO} calibration (RQ3: 112 pairwise DEM, 24 \texttt{Co-GRU} configs, $R \in \{10, 30, 50, 90\}$).} U/EO and U/C denote Unseen vs.\ Same-EO and Unseen vs.\ Comp log-ratios (\%). All RQ3 deltas are log-ratios (\%) vs.\ R0 (negative improves). Pairwise RQ3 R0 trails \texttt{MWPM-2p} ($0.24501, 0.16287, 0.09550$).}
+  \label{tab:rq3}
+  \setlength{\tabcolsep}{1.5pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}crrrrr@{\hspace{5pt}}rrrrrr@{}}
+    \toprule
+    & \multicolumn{5}{c}{\textbf{A. Block-Local Pairwise DEM (Inner 8)}} & \multicolumn{6}{c}{\textbf{B. RQ3 \texttt{LOPO} Calibration (DEM \& \texttt{Co-GRU})}} \\
+    \cmidrule(r{5pt}){2-6}\cmidrule(l){7-12}
+    $d$ & Same-EO & Comp & Unseen & U/EO & U/C & DEM R0 & R1 Raw & R2 Frm & GRU R0 & R1 Raw & R2 F, R+F \\
+    \midrule
+    3 & $0.35329$ & $0.35349$ & $0.35363$ & $+0.10\%$ & $+0.04\%$ & $0.26091$ & $-0.08\%$ & $-0.08\%$ & $0.22855$ & $+0.07\%$ & $+0.20\%, +0.38\%$ \\
+    5 & $0.30574$ & $0.30604$ & $0.30601$ & $+0.09\%$ & $-0.01\%$ & $0.20040$ & $-0.03\%$ & $-0.04\%$ & $0.15244$ & $+0.14\%$ & $+0.07\%, +0.04\%$ \\
+    7 & $0.24663$ & $0.24745$ & $0.24728$ & $+0.26\%$ & $-0.07\%$ & $0.14332$ & $-0.01\%$ & $-0.05\%$ & $0.09544$ & $+0.20\%$ & $+0.02\%, +0.30\%$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:discussion}
+
+Four guidelines follow for audited Willow decoders~\citep{google2024willowdata}. First, drift studies should drop early transients ($68\%$ to $90\%$ word-driven on early static checks plus round-1 $S_{\mathrm{rand}}$ jumps) and track drift inside constant-word blocks, across complements, on $S_{\mathrm{rand}}$ at $t \ge 2$, or on alternating checks. Second, across our five moment-based DEMs, global \texttt{Even/Odd} and full-file fits~\citep{takou2026logical} agree with \texttt{LOPO} within $0.25\%$ pooled ($0.35\%$ per cycle on primary modes, $0.42\%$ including exploratory within-block, 95\% CIs up to $0.49\%$ and $0.82\%$) and $0.55\%$ in-sample, while high-capacity post-decoders (\texttt{C2-MLP}) need held-out splits. Third, multi-shot trackers should pair \texttt{LOPO} with \texttt{LSO}, since 250-shot windows classify word bits at $73\%$ to $85\%$ and local fits show $0.09\%$ to $0.26\%$ drift optimism. Fourth, multi-round $d=3$ splits should filter cross-duration reuse ($13.7\%$), and tested pairwise DEMs and \texttt{Co-GRUs} gain nothing from \texttt{sweep\_\allowbreak bits}.
+
+Four scope limits apply. Willow has one $d=7$ patch (\texttt{d7\_at\_q6\_7}) and four $d=5$ patches, so cross-patch inference covers $d=3$ (nine patches). Our neural experiments test compact models ($D=64$, anchored to \texttt{MWPM-2p}) that trail \texttt{Corr-SI1000} by $4.3\%$ to $5.5\%$ in $\varepsilon_{\mathrm{MLE}}$, and in five of nine cells too few predictions change so TOST could hardly have failed. Larger sub-matching decoders like AlphaQubit~\citep{bausch2024alphaqubit,senior2025alphaqubit2} (especially with analog scores absent from Zenodo 13273331) and \texttt{GSMD}~\citep{sayedsalehi2026gsmd} were not tested under \texttt{LOPO}. Local and RQ3 pairwise DEMs sit below hyperedge accuracy, and binary logs cannot isolate the hardware cause of the round-1 $S_{\mathrm{rand}}$ anomaly.
+
+In summary, across 18.2M Willow shots, preparation words drive $68\%$ to $90\%$ of between-block variance on early static checks ($1.9\%$ to $2.9\%$ of bulk detectors, readout-driven when weight-matched), whereas over full runs non-word drift and boundary shifts explain $81\%$ to nearly all variance (exploratory Property-2 split). For our five moment-based DEMs (196 runs, 9.8M shots), global \texttt{Even/Odd} and full-file splits hold up against \texttt{LOPO} (matching a $0.08\%$ pairwise oracle point gain, 95\% CIs up to $0.24\%$), while short-depth ($R=10, d=7$) uncertainty stays wider (three of five $t_8$ CIs cross $\pm 2.5\%$). Drift studies should drop early transients, and likelihood DEMs, large neural decoders, and multi-shot trackers should report \texttt{LOPO} beside \texttt{LSO} (Appendix~\ref{app:repro}).
+
+\clearpage
+\bibliographystyle{plainnat}
+{\raggedright\bibliography{references}}
+
+\clearpage
+\appendix
+
+\section{Retired Pilot Slice (\texorpdfstring{$R=13$}{R=13}) and Pre-Benchmark Adjustments}
+\label{app:pilot}
+
+Before running any of the 364 official benchmark files ($R \in \{10, 30, \ldots, 250\}$), we executed our pipeline on six dedicated $R=13$ calibration files (\texttt{d3\_at\_q4\_5}, \texttt{d5\_at\_q6\_5}, \texttt{d7\_at\_q6\_7} $\times \{X, Z\}$, 300,000 shots, seeds 10,000 to 19,999, Table~\ref{tab:pilot}). All six files and seeds were retired before benchmark execution (multi-round \texttt{B2} uses benchmark files $R \in \{10, 30, 50, 90\}$ on those same three patches, disjoint at file level). Shipped \texttt{RL} priors were excluded from pilot metrics because Google optimized them on \texttt{r13}.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Retired $R=13$ pilot calibration slice (6 configs, 300,000 shots).} Integrity checks logged zero \texttt{Stim} measurement-to-detector mismatches ($0/300{,}000$) and zero 2-boundary gap parity mismatches. Pilot \texttt{A2-Hyp} at $d=5$ logged $4{,}917$ \texttt{LOPO} vs.\ $4{,}885$ \texttt{Even/Odd} errors ($+0.65\%$, Holm $p = 0.0072$, vs.\ $4{,}911$ on \texttt{LSO}).}
+  \label{tab:pilot}
+  \setlength{\tabcolsep}{3.5pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    Config ($R=13$) & \texttt{MWPM-1p} & \texttt{MWPM-2p} & \texttt{A2-Pair} (\texttt{S5}) & \texttt{B-Guided} (\texttt{S1}, \texttt{S5}) & \texttt{C2-MLP} (\texttt{S1}, \texttt{S5}) & Static $J_{\mathrm{pair}}/J_{\mathrm{int}}$ \\
+    \midrule
+    \texttt{d3\_at\_q4\_5/X} & $0.11134$ & $0.09652$ & $0.10140$ & $0.09777,\ 0.09767$ & $0.09630,\ 0.09724$ & $13.52\times$ \\
+    \texttt{d3\_at\_q4\_5/Z} & $0.09210$ & $0.08204$ & $0.08760$ & $0.07922,\ 0.07969$ & $0.08036,\ 0.07960$ & $18.66\times$ \\
+    \texttt{d5\_at\_q6\_5/X} & $0.07314$ & $0.05152$ & $0.06834$ & $0.05358,\ 0.05374$ & $0.05446,\ 0.05470$ & $13.77\times$ \\
+    \texttt{d5\_at\_q6\_5/Z} & $0.06066$ & $0.04156$ & $0.05664$ & $0.04182,\ 0.04191$ & $0.04280,\ 0.04300$ & $9.76\times$ \\
+    \texttt{d7\_at\_q6\_7/X} & $0.04636$ & $0.02780$ & $0.04502$ & $0.02909,\ 0.02876$ & $0.03136,\ 0.03142$ & $8.31\times$ \\
+    \texttt{d7\_at\_q6\_7/Z} & $0.04006$ & $0.02322$ & $0.03818$ & $0.02405,\ 0.02404$ & $0.02636,\ 0.02634$ & $25.77\times$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+On this pilot slice, early static contrast was $+1.117$ pp (95\% CI $[+0.894, +1.342]$, $p = 9.999 \times 10^{-5}$), alternating control was $+0.056$ pp, and time-like contrasts were $S = +0.549$ pp and $A = +0.382$ pp. Across pilot \texttt{LOPO} vs.\ \texttt{Even/Odd} checks, \texttt{A2-Hyp} at $d=5$ showed the lone significant positive shift ($4{,}917$ vs.\ $4{,}885$ errors, $+0.65\%$ $[+0.34, +1.00]$, Holm $p = 0.0072$), reflecting short-timescale drift on the two $d=5$ pilot files (\texttt{LSO} logged $4{,}911$ errors, $+0.12\%$, and the 196-config benchmark gave $+0.01\%$). Against \texttt{LSO}, pilot \texttt{C1-Logistic} at $d=5$ also shifted positively ($5{,}323$ vs.\ $5{,}285$ errors, $+0.72\%$ $[+0.30, +1.14]$, Holm $p = 0.0048$, not recurring in the benchmark at $-0.01\%$). Pilot runtime ($29.25$ min) projected $421.2$ min for the full benchmark, prompting two categories of pre-benchmark adjustments (re-hashed locally in the repository without an external timestamp, Appendix~\ref{app:provenance}): (a) \emph{compute adjustments}: binary C++ \texttt{Stim} DEM construction with per-fold moment caching, \texttt{Co-GRU} width $D=64$ and 160 fine-tune steps, and assigning the 10-split ladder to 24 core configs plus 5 primary splits to 24 breadth configs, and (b) \emph{method adjustments}: empirical noise-scale stabilization for fallback cross-basis hyperedges, fixing \texttt{Co-GRU}'s 2-pass anchor alignment (validation checkpointing from step $\ge 40$), and adding the block-local 2.5k DEM audit.
+
+\section{Extended Breakdowns, Short-Depth Plots, and Sensitivity Checks}
+\label{app:extended}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_short_depth_and_local_adaptive.pdf}
+  \caption{\textbf{Short-depth uncertainty, local 2.5k-shot tracking, and multi-shot word detectability.} \textbf{A:} Left: on the 2-config $R=10, d=7$ slice ($t_8$ 95\% CIs), \texttt{A1-Pair-Mix} shifts $+1.49\%$ ($[+0.37, +2.62]$) vs.\ \texttt{S1} ($+45$ errors) but drops to $+0.69\%$ vs.\ \texttt{LSO}, while \texttt{A2-Hyp} shifts $-1.24\%$. Right: across all 196 configs (inner blocks $1..8$), block-local 2.5k pairwise DEMs show small ($+0.09\%$ to $+0.26\%$) same-block optimism that disappears against complements (diamonds). \textbf{B:} Held-out \texttt{LOPO} word-bit accuracy rises from $52\%$ to $53\%$ on 1 shot to $73\%$ to $85\%$ over 250-shot windows (50\% chance, and $50.03\%$ 50-shot $S_{\mathrm{rand}}$ placebo).}
+  \label{fig:local_probe}
+\end{figure}
+
+\paragraph{Per-patch static contrasts, half-life sensitivity, and round-1 $S_{\mathrm{rand}}$ details.}
+Using consistent denominator weighting across all 364 configs (matching Table~\ref{tab:rq1}), all 14 Willow patches are positive. At $d=3$ (9 patches): \texttt{q2\_7} ($+1.844$ pp), \texttt{q4\_5} ($+1.134$ pp), \texttt{q4\_9} ($+1.209$ pp), \texttt{q6\_3} ($+1.609$ pp), \texttt{q6\_7} ($+0.797$ pp), \texttt{q6\_11} ($+0.799$ pp), \texttt{q8\_5} ($+1.096$ pp), \texttt{q8\_9} ($+2.399$ pp), and \texttt{q10\_7} ($+1.808$ pp). At $d=5$ (4 patches): \texttt{q4\_7} ($+0.977$ pp), \texttt{q6\_5} ($+0.920$ pp), \texttt{q6\_9} ($+1.103$ pp), and \texttt{q8\_7} ($+1.319$ pp). At $d=7$, \texttt{q6\_7} measures $+1.072$ pp ($+1.078$ pp unweighted config mean). Across 36 physical ancillas shared with the 28-config $R=1$ slice, $R=1$ readout contrast averages $+1.278$ pp versus $+1.215$ pp early-bulk contrast ($r = 0.210$, $p = 0.22$, OLS slope $0.116$). Unweighted log-linear OLS over $t \in [1, 30]$ gives slightly longer decay half-lives ($12.5, 9.9, 9.2$ rounds) than our primary $w_t = \hat{\beta}_t^2$ fit on $t \in [1, 20]$ ($12.1, 9.2, 8.4$ rounds). On the exploratory round-1 $S_{\mathrm{rand}}$ anomaly ($17.9\%, 42.3\%, 50.0\%$ of configs exceed $5\times$, complement jumps $8.7\times, 21.9\times, 1.4\times$), across all 13 $d=7/Z$ configs (650k shots), $S_{\mathrm{rand}}$ check $(5,11)$ fires $79.87\%$ ($\text{SD } 1.56\%$) when neighboring commuting check $(4,12)$ has ideal initial reading $y_{(4,12)}^{(0)} = 0$ versus $20.69\%$ ($\text{SD } 2.72\%$) when $y_{(4,12)}^{(0)} = 1$ ($R^2 = 0.9934$, dropping to $7.7\%$ at $t=2$, while Google's \texttt{RL} prior models $8.0\%$). On $d=3$ \texttt{q4\_5/X} and $d=5$ \texttt{q6\_9/Z}, select checks also swing $10$ to $30$ pp across complement pairs, confirming behavior beyond commuting-ancilla parity.
+
+\paragraph{Per-depth non-word drift share, Binomial MLE clamp, and clustering sensitivity.}
+Across individual circuit depths $R \in \{10, 30, \ldots, 250\}$, the exploratory Property-2 full-run ($t \in [2, R-1]$) non-word drift plus boundary share increases from $19\%, 20\%, 25\%$ at $R=10$ (where all rounds lie inside the early window) to $65.6\%, 55.2\%, 104.2\%$ pooled over $R \le 50$ and $114.6\%, 128.4\%, 125.6\%$ pooled over $R \ge 130$ (values above $100\%$ reflect sampling variance around zero pure word share once word lock fades). Table~\ref{tab:mle_sens} shows that our $F_0 \le 1$ Binomial MLE clamp hits $\hat{F}_0 = 1.0$ on $27/28$ to $28/28$ fitted DEM and \texttt{PyMatching} curves ($25/28$ and $22/28$ on shipped \texttt{Corr-SI1000} and \texttt{Libra-RL}), lowering $\varepsilon_{\mathrm{MLE}}$ by $1.1\%$ to $4.9\%$ vs.\ unconstrained two-parameter MLE ($\hat{F}_0 \approx 1.01$ to $1.03$). Under unconstrained MLE, two $d=3$ pairwise modes leave our clamped $[-0.24\%, +0.35\%]$ band (\texttt{A1-Pair-Mix} $-0.61\%$ $[-2.01, +0.67]$, \texttt{A2-Pair-Avg} $-0.87\%$ $[-2.43, +0.27]$) solely due to burst file \texttt{d3\_at\_q8\_5/Z/r30} (dropping it restores $+0.02\%$ on both), while unconstrained \texttt{A2-Hyp} gives $-0.10\%, +0.05\%$ at $d=3, 5$ and $+0.39\%$ $[+0.13, +0.63]$ ($p = 0.004$) at $d=7$ ($-0.04\%$ against \texttt{LSO}, confirming drift). Clustering \texttt{S5/S1} by config or by $(\text{patch}, \text{basis})$ widens SEs slightly on \texttt{A1-Pair-WB} $d=3$ ($0.048\%$ pair-RW vs.\ $0.080\%$ config / $0.075\%$ patch-basis, both $p \ge 0.24$) and keeps \texttt{A2-Hyp} SEs tight ($0.020\%, 0.020\%, 0.056\%$ config-clustered across $d=3, 5, 7$).
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Binomial MLE sensitivity ($F_0 \le 1$ clamped vs.\ unconstrained two-parameter MLE and single pooled-patch fit across 196 configs).} Clamping lowers absolute $\varepsilon_{\mathrm{MLE}}$ by $1.1\%$ to $4.9\%$ without changing split equivalence.}
+  \label{tab:mle_sens}
+  \setlength{\tabcolsep}{3.0pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Decoder & $F_0{=}1$ Hits & Clamped $\varepsilon_{\mathrm{MLE}}$ (\%) & Unconstrained $\varepsilon_{\mathrm{MLE}}$ (\%) & Pooled Clamped (\%) & Mean $\hat{F}_0$ \\
+    & (of 28) & ($d=3,\ 5,\ 7$) & ($d=3,\ 5,\ 7$) & ($d=3,\ 5,\ 7$) & (Unconstr.) \\
+    \midrule
+    \texttt{MWPM-1p} & 28/28 & $1.042,\ 0.685,\ 0.426$ & $1.094,\ 0.719,\ 0.448$ & $1.020,\ 0.681,\ 0.426$ & $1.027$ \\
+    \texttt{MWPM-2p} & 27/28 & $0.888,\ 0.471,\ 0.241$ & $0.918,\ 0.482,\ 0.247$ & $0.866,\ 0.468,\ 0.240$ & $1.013$ \\
+    \texttt{A2-Hyp (S5)} & 27/28 & $0.848,\ 0.444,\ 0.232$ & $0.879,\ 0.451,\ 0.237$ & $0.827,\ 0.439,\ 0.231$ & $1.012$ \\
+    \texttt{Corr-SI1000} & 25/28 & $0.845,\ 0.446,\ 0.228$ & $0.872,\ 0.455,\ 0.233$ & $0.825,\ 0.442,\ 0.228$ & $1.012$ \\
+    \texttt{Libra-RL} & 22/28 & $0.726,\ 0.354,\ 0.170$ & $0.746,\ 0.358,\ 0.174$ & $0.711,\ 0.352,\ 0.170$ & $1.008$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Shrinkage, chronological splits, midpoint straddle, and 4-fold LSO.}
+Shrinking \texttt{A1-Pair-WB} toward time-averaged edges ($\lambda \in [0, 1]$, $R \in \{10, 30, 90\}$) lowers \texttt{LOPO} LER at every distance ($0.24643 \to 0.24552$, $0.19359 \to 0.19295$, $0.13998 \to 0.13926$). Matched 40k-test \texttt{S6-Chrono} vs.\ \texttt{S6-NonChrono} on \texttt{A2-Hyp} shows small drift penalties of $+0.03\%, +0.06\%, +0.19\%$ ($0.33611$ vs.\ $0.33600$, $0.25676$ vs.\ $0.25661$, $0.17457$ vs.\ $0.17423$). On \texttt{S6-Midpoint} (straddling Pair~2 across blocks 4 and 5), Pair~2 LER differs from disjoint pairs by at most $0.00150$ across all 15 Tier~A cells ($0.00098, 0.00085, 0.00048$ on \texttt{A2-Hyp} across $d=3, 5, 7$). Restricting \texttt{S45 LSO} strictly to the four contiguous folds (blocks $1..8$) agrees within $0.043$ pp of 5-fold \texttt{LSO} across every Tier~A cell.
+
+\section{Pre-Specified vs.\ Exploratory Provenance Ledger}
+\label{app:provenance}
+
+Table~\ref{tab:provenance} separates pre-specified (locally SHA-256 frozen before execution), compute-adjusted, method-adjusted, and post-audit exploratory diagnostics.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Provenance ledger separating pre-specified analyses from pre-benchmark adjustments and exploratory diagnostics.}}
+  \label{tab:provenance}
+  \setlength{\tabcolsep}{3.5pt}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{5.0cm}@{}}
+    \toprule
+    Analysis Component & Status & Scope and Notes \\
+    \midrule
+    RQ1 3-class slopes, decay, equal-lag, re-rand & Pre-specified & 364 benchmark configs (18.2M) + 28 $R=1$ \\
+    Tier A 12-split ladder, MLE $\varepsilon$, TOST, RQ3 DEM & Pre-specified* & *Compute (C++ DEM) + hyperedge scaling \\
+    Tier B/C neural, B2 filter, B0, RQ3 GRU & Adjusted pre-run & Compute ($D=64$, 24/24) + 2-pass anchor fix \\
+    Tier A-Local 2.5k block-adaptive DEM audit & Added pre-run & Added and locally hashed pre-benchmark \\
+    Property-2 split, Rao-Wu, w4 $S/A$, $t=1$ $S_{\mathrm{rand}}$ & Exploratory & Post-audit upgrades and archive checks \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Reproducibility, Compute, and Preprint Note}
+\label{app:repro}
+
+All code (including the standalone \texttt{willow\_\allowbreak word\_\allowbreak audit} split definitions \texttt{S0..S6} and evaluation harness), frozen JSON outputs, unit tests (complement invariance and zero terminal-data leakage), figure scripts, and table-check scripts carry the MIT license. The Willow archive remains under Google Quantum AI's CC-BY-4.0 license on Zenodo (record 13273331, file \texttt{google\_105Q\_\allowbreak surface\_code\_\allowbreak d3\_d5\_d7.zip}, 5,716,907,033 bytes, MD5 prefix \texttt{21fa6ad35b395d83}) and is read straight from the archive without redistribution. All stages ran on one local 16-thread CPU (AMD Ryzen~7 9700X, 62~GB RAM) with zero cloud spend: Stage~1 took $74.3$ s, Stage~2 took $241.5$ min, Stage~3a took $164.5$ min, Stage~3b took $32.2$ min, Stage~3c took $36.1$ min, Stage~3d took $59.5$ min, and analysis plus figures took $14.0$ s. This document is formatted as a Reverie Mode preprint, and double-blind anonymization, public repository link, and venue checklist accompany external submission.
+
+\end{document}

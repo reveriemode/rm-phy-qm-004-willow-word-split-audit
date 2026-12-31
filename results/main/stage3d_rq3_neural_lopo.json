@@ -1,0 +1,2166 @@
+{
+  "n_configs": 24,
+  "elapsed_sec": 3567.363675104978,
+  "configs": [
+    {
+      "config": "d3_at_q4_5/X/r10",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "X",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.07246,
+            "n_errors": 3623,
+            "flips_vs_2p": 130,
+            "pair_errors": [
+              746,
+              740,
+              716,
+              704,
+              717
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0726,
+            "n_errors": 3630,
+            "flips_vs_2p": 149,
+            "pair_errors": [
+              743,
+              745,
+              722,
+              701,
+              719
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.07228,
+            "n_errors": 3614,
+            "flips_vs_2p": 125,
+            "pair_errors": [
+              743,
+              731,
+              718,
+              706,
+              716
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.07254,
+            "n_errors": 3627,
+            "flips_vs_2p": 172,
+            "pair_errors": [
+              742,
+              736,
+              721,
+              705,
+              723
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.07276,
+            "n_errors": 3638,
+            "flips_vs_2p": 91,
+            "pair_errors": [
+              750,
+              744,
+              722,
+              704,
+              718
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0729,
+            "n_errors": 3645,
+            "flips_vs_2p": 118,
+            "pair_errors": [
+              748,
+              743,
+              724,
+              701,
+              729
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.07324,
+            "n_errors": 3662,
+            "flips_vs_2p": 135,
+            "pair_errors": [
+              750,
+              739,
+              731,
+              719,
+              723
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0733,
+            "n_errors": 3665,
+            "flips_vs_2p": 126,
+            "pair_errors": [
+              750,
+              749,
+              728,
+              710,
+              728
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 166.71811525704106
+    },
+    {
+      "config": "d3_at_q4_5/X/r30",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "X",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.18942,
+            "n_errors": 9471,
+            "flips_vs_2p": 305,
+            "pair_errors": [
+              1943,
+              1914,
+              1856,
+              1876,
+              1882
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.18884,
+            "n_errors": 9442,
+            "flips_vs_2p": 318,
+            "pair_errors": [
+              1934,
+              1917,
+              1852,
+              1858,
+              1881
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.18898,
+            "n_errors": 9449,
+            "flips_vs_2p": 459,
+            "pair_errors": [
+              1933,
+              1912,
+              1852,
+              1868,
+              1884
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.18914,
+            "n_errors": 9457,
+            "flips_vs_2p": 393,
+            "pair_errors": [
+              1932,
+              1899,
+              1872,
+              1868,
+              1886
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.18908,
+            "n_errors": 9454,
+            "flips_vs_2p": 200,
+            "pair_errors": [
+              1939,
+              1917,
+              1865,
+              1861,
+              1872
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.18914,
+            "n_errors": 9457,
+            "flips_vs_2p": 125,
+            "pair_errors": [
+              1937,
+              1918,
+              1863,
+              1865,
+              1874
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.18958,
+            "n_errors": 9479,
+            "flips_vs_2p": 239,
+            "pair_errors": [
+              1936,
+              1922,
+              1860,
+              1877,
+              1884
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.18894,
+            "n_errors": 9447,
+            "flips_vs_2p": 435,
+            "pair_errors": [
+              1948,
+              1920,
+              1837,
+              1857,
+              1885
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 501.0605521159596
+    },
+    {
+      "config": "d3_at_q4_5/X/r50",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "X",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.27878,
+            "n_errors": 13939,
+            "flips_vs_2p": 302,
+            "pair_errors": [
+              2813,
+              2764,
+              2806,
+              2814,
+              2742
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.27692,
+            "n_errors": 13846,
+            "flips_vs_2p": 1129,
+            "pair_errors": [
+              2803,
+              2758,
+              2760,
+              2795,
+              2730
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.27876,
+            "n_errors": 13938,
+            "flips_vs_2p": 285,
+            "pair_errors": [
+              2817,
+              2770,
+              2811,
+              2800,
+              2740
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.27962,
+            "n_errors": 13981,
+            "flips_vs_2p": 1246,
+            "pair_errors": [
+              2805,
+              2768,
+              2800,
+              2806,
+              2802
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 373.5666800040053
+    },
+    {
+      "config": "d3_at_q4_5/X/r90",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "X",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.41496,
+            "n_errors": 20748,
+            "flips_vs_2p": 30,
+            "pair_errors": [
+              4111,
+              4159,
+              4183,
+              4105,
+              4190
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.4154,
+            "n_errors": 20770,
+            "flips_vs_2p": 240,
+            "pair_errors": [
+              4112,
+              4172,
+              4188,
+              4109,
+              4189
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.41508,
+            "n_errors": 20754,
+            "flips_vs_2p": 0,
+            "pair_errors": [
+              4112,
+              4159,
+              4186,
+              4107,
+              4190
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.41516,
+            "n_errors": 20758,
+            "flips_vs_2p": 26,
+            "pair_errors": [
+              4111,
+              4159,
+              4186,
+              4113,
+              4189
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 809.9987119220314
+    },
+    {
+      "config": "d3_at_q4_5/Z/r10",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "Z",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.06082,
+            "n_errors": 3041,
+            "flips_vs_2p": 541,
+            "pair_errors": [
+              605,
+              619,
+              580,
+              629,
+              608
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06154,
+            "n_errors": 3077,
+            "flips_vs_2p": 525,
+            "pair_errors": [
+              622,
+              612,
+              587,
+              624,
+              632
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.0615,
+            "n_errors": 3075,
+            "flips_vs_2p": 599,
+            "pair_errors": [
+              631,
+              609,
+              596,
+              618,
+              621
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06222,
+            "n_errors": 3111,
+            "flips_vs_2p": 623,
+            "pair_errors": [
+              631,
+              620,
+              588,
+              640,
+              632
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.06132,
+            "n_errors": 3066,
+            "flips_vs_2p": 598,
+            "pair_errors": [
+              619,
+              618,
+              593,
+              619,
+              617
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06234,
+            "n_errors": 3117,
+            "flips_vs_2p": 507,
+            "pair_errors": [
+              635,
+              623,
+              591,
+              628,
+              640
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.06182,
+            "n_errors": 3091,
+            "flips_vs_2p": 531,
+            "pair_errors": [
+              629,
+              615,
+              601,
+              625,
+              621
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0625,
+            "n_errors": 3125,
+            "flips_vs_2p": 493,
+            "pair_errors": [
+              634,
+              620,
+              598,
+              636,
+              637
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 174.7208366380073
+    },
+    {
+      "config": "d3_at_q4_5/Z/r30",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "Z",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.17038,
+            "n_errors": 8519,
+            "flips_vs_2p": 877,
+            "pair_errors": [
+              1653,
+              1766,
+              1705,
+              1714,
+              1681
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.17042,
+            "n_errors": 8521,
+            "flips_vs_2p": 1009,
+            "pair_errors": [
+              1648,
+              1767,
+              1717,
+              1717,
+              1672
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.17106,
+            "n_errors": 8553,
+            "flips_vs_2p": 1401,
+            "pair_errors": [
+              1672,
+              1751,
+              1723,
+              1717,
+              1690
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.17152,
+            "n_errors": 8576,
+            "flips_vs_2p": 1644,
+            "pair_errors": [
+              1680,
+              1770,
+              1719,
+              1699,
+              1708
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.17176,
+            "n_errors": 8588,
+            "flips_vs_2p": 774,
+            "pair_errors": [
+              1681,
+              1765,
+              1718,
+              1721,
+              1703
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.17132,
+            "n_errors": 8566,
+            "flips_vs_2p": 1120,
+            "pair_errors": [
+              1668,
+              1761,
+              1727,
+              1713,
+              1697
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.17196,
+            "n_errors": 8598,
+            "flips_vs_2p": 1352,
+            "pair_errors": [
+              1685,
+              1781,
+              1697,
+              1716,
+              1719
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.17176,
+            "n_errors": 8588,
+            "flips_vs_2p": 1514,
+            "pair_errors": [
+              1681,
+              1769,
+              1715,
+              1716,
+              1707
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 504.52779198699864
+    },
+    {
+      "config": "d3_at_q4_5/Z/r50",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "Z",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.24916,
+            "n_errors": 12458,
+            "flips_vs_2p": 2182,
+            "pair_errors": [
+              2588,
+              2478,
+              2511,
+              2484,
+              2397
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.25136,
+            "n_errors": 12568,
+            "flips_vs_2p": 2680,
+            "pair_errors": [
+              2621,
+              2495,
+              2527,
+              2512,
+              2413
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.25078,
+            "n_errors": 12539,
+            "flips_vs_2p": 2409,
+            "pair_errors": [
+              2588,
+              2510,
+              2548,
+              2493,
+              2400
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.25122,
+            "n_errors": 12561,
+            "flips_vs_2p": 2413,
+            "pair_errors": [
+              2607,
+              2484,
+              2527,
+              2511,
+              2432
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 423.2296226400067
+    },
+    {
+      "config": "d3_at_q4_5/Z/r90",
+      "patch": "d3_at_q4_5",
+      "distance": 3,
+      "basis": "Z",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.39238,
+            "n_errors": 19619,
+            "flips_vs_2p": 78,
+            "pair_errors": [
+              3935,
+              3830,
+              3965,
+              3941,
+              3948
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.39214,
+            "n_errors": 19607,
+            "flips_vs_2p": 524,
+            "pair_errors": [
+              3911,
+              3825,
+              3982,
+              3942,
+              3947
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.39248,
+            "n_errors": 19624,
+            "flips_vs_2p": 13,
+            "pair_errors": [
+              3935,
+              3831,
+              3967,
+              3945,
+              3946
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.39276,
+            "n_errors": 19638,
+            "flips_vs_2p": 147,
+            "pair_errors": [
+              3942,
+              3836,
+              3968,
+              3948,
+              3944
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 820.8229828269687
+    },
+    {
+      "config": "d5_at_q6_5/X/r10",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "X",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.0395,
+            "n_errors": 1975,
+            "flips_vs_2p": 9,
+            "pair_errors": [
+              385,
+              367,
+              406,
+              392,
+              425
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03952,
+            "n_errors": 1976,
+            "flips_vs_2p": 12,
+            "pair_errors": [
+              385,
+              366,
+              407,
+              392,
+              426
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.03974,
+            "n_errors": 1987,
+            "flips_vs_2p": 65,
+            "pair_errors": [
+              387,
+              366,
+              408,
+              397,
+              429
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03972,
+            "n_errors": 1986,
+            "flips_vs_2p": 40,
+            "pair_errors": [
+              387,
+              363,
+              408,
+              400,
+              428
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.03958,
+            "n_errors": 1979,
+            "flips_vs_2p": 19,
+            "pair_errors": [
+              386,
+              366,
+              407,
+              393,
+              427
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0395,
+            "n_errors": 1975,
+            "flips_vs_2p": 11,
+            "pair_errors": [
+              385,
+              367,
+              406,
+              392,
+              425
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.03952,
+            "n_errors": 1976,
+            "flips_vs_2p": 30,
+            "pair_errors": [
+              386,
+              365,
+              404,
+              395,
+              426
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03952,
+            "n_errors": 1976,
+            "flips_vs_2p": 14,
+            "pair_errors": [
+              386,
+              364,
+              409,
+              392,
+              425
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 215.72682004998205
+    },
+    {
+      "config": "d5_at_q6_5/X/r30",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "X",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.1255,
+            "n_errors": 6275,
+            "flips_vs_2p": 2,
+            "pair_errors": [
+              1247,
+              1297,
+              1227,
+              1246,
+              1258
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12556,
+            "n_errors": 6278,
+            "flips_vs_2p": 1,
+            "pair_errors": [
+              1249,
+              1298,
+              1227,
+              1246,
+              1258
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.12564,
+            "n_errors": 6282,
+            "flips_vs_2p": 7,
+            "pair_errors": [
+              1249,
+              1299,
+              1228,
+              1248,
+              1258
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12542,
+            "n_errors": 6271,
+            "flips_vs_2p": 32,
+            "pair_errors": [
+              1246,
+              1298,
+              1228,
+              1240,
+              1259
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.12552,
+            "n_errors": 6276,
+            "flips_vs_2p": 1,
+            "pair_errors": [
+              1247,
+              1298,
+              1227,
+              1246,
+              1258
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12554,
+            "n_errors": 6277,
+            "flips_vs_2p": 0,
+            "pair_errors": [
+              1248,
+              1298,
+              1227,
+              1246,
+              1258
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.12554,
+            "n_errors": 6277,
+            "flips_vs_2p": 10,
+            "pair_errors": [
+              1247,
+              1299,
+              1228,
+              1246,
+              1257
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12556,
+            "n_errors": 6278,
+            "flips_vs_2p": 7,
+            "pair_errors": [
+              1248,
+              1297,
+              1230,
+              1245,
+              1258
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 560.5492867340217
+    },
+    {
+      "config": "d5_at_q6_5/X/r50",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "X",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.16988,
+            "n_errors": 8494,
+            "flips_vs_2p": 4,
+            "pair_errors": [
+              1687,
+              1661,
+              1710,
+              1676,
+              1760
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.16986,
+            "n_errors": 8493,
+            "flips_vs_2p": 13,
+            "pair_errors": [
+              1689,
+              1659,
+              1708,
+              1675,
+              1762
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.1699,
+            "n_errors": 8495,
+            "flips_vs_2p": 3,
+            "pair_errors": [
+              1687,
+              1661,
+              1710,
+              1676,
+              1761
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.16984,
+            "n_errors": 8492,
+            "flips_vs_2p": 14,
+            "pair_errors": [
+              1687,
+              1657,
+              1709,
+              1676,
+              1763
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 483.0289390659891
+    },
+    {
+      "config": "d5_at_q6_5/X/r90",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "X",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.297,
+            "n_errors": 14850,
+            "flips_vs_2p": 0,
+            "pair_errors": [
+              2958,
+              3020,
+              3006,
+              2961,
+              2905
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.29718,
+            "n_errors": 14859,
+            "flips_vs_2p": 89,
+            "pair_errors": [
+              2958,
+              3020,
+              3004,
+              2961,
+              2916
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.297,
+            "n_errors": 14850,
+            "flips_vs_2p": 0,
+            "pair_errors": [
+              2958,
+              3020,
+              3006,
+              2961,
+              2905
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.29688,
+            "n_errors": 14844,
+            "flips_vs_2p": 20,
+            "pair_errors": [
+              2958,
+              3020,
+              3007,
+              2960,
+              2899
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 837.7102234510239
+    },
+    {
+      "config": "d5_at_q6_5/Z/r10",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "Z",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.03216,
+            "n_errors": 1608,
+            "flips_vs_2p": 50,
+            "pair_errors": [
+              316,
+              293,
+              296,
+              345,
+              358
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03216,
+            "n_errors": 1608,
+            "flips_vs_2p": 68,
+            "pair_errors": [
+              316,
+              296,
+              302,
+              342,
+              352
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.03226,
+            "n_errors": 1613,
+            "flips_vs_2p": 47,
+            "pair_errors": [
+              319,
+              299,
+              295,
+              346,
+              354
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03232,
+            "n_errors": 1616,
+            "flips_vs_2p": 58,
+            "pair_errors": [
+              318,
+              303,
+              292,
+              344,
+              359
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.03212,
+            "n_errors": 1606,
+            "flips_vs_2p": 44,
+            "pair_errors": [
+              315,
+              299,
+              293,
+              343,
+              356
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03206,
+            "n_errors": 1603,
+            "flips_vs_2p": 43,
+            "pair_errors": [
+              316,
+              296,
+              293,
+              343,
+              355
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.0321,
+            "n_errors": 1605,
+            "flips_vs_2p": 41,
+            "pair_errors": [
+              314,
+              296,
+              295,
+              342,
+              358
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.03222,
+            "n_errors": 1611,
+            "flips_vs_2p": 41,
+            "pair_errors": [
+              317,
+              297,
+              294,
+              346,
+              357
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 165.2624774770229
+    },
+    {
+      "config": "d5_at_q6_5/Z/r30",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "Z",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.122,
+            "n_errors": 6100,
+            "flips_vs_2p": 126,
+            "pair_errors": [
+              1335,
+              1169,
+              1227,
+              1196,
+              1173
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.1222,
+            "n_errors": 6110,
+            "flips_vs_2p": 108,
+            "pair_errors": [
+              1340,
+              1178,
+              1223,
+              1199,
+              1170
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.12246,
+            "n_errors": 6123,
+            "flips_vs_2p": 107,
+            "pair_errors": [
+              1344,
+              1170,
+              1229,
+              1198,
+              1182
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12214,
+            "n_errors": 6107,
+            "flips_vs_2p": 121,
+            "pair_errors": [
+              1336,
+              1175,
+              1229,
+              1193,
+              1174
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.12252,
+            "n_errors": 6126,
+            "flips_vs_2p": 58,
+            "pair_errors": [
+              1347,
+              1176,
+              1234,
+              1197,
+              1172
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.1225,
+            "n_errors": 6125,
+            "flips_vs_2p": 55,
+            "pair_errors": [
+              1347,
+              1175,
+              1236,
+              1196,
+              1171
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.1227,
+            "n_errors": 6135,
+            "flips_vs_2p": 75,
+            "pair_errors": [
+              1344,
+              1176,
+              1231,
+              1202,
+              1182
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.12268,
+            "n_errors": 6134,
+            "flips_vs_2p": 122,
+            "pair_errors": [
+              1346,
+              1172,
+              1236,
+              1201,
+              1179
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 480.63568822300294
+    },
+    {
+      "config": "d5_at_q6_5/Z/r50",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "Z",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.14316,
+            "n_errors": 7158,
+            "flips_vs_2p": 121,
+            "pair_errors": [
+              1416,
+              1466,
+              1503,
+              1421,
+              1352
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.14338,
+            "n_errors": 7169,
+            "flips_vs_2p": 124,
+            "pair_errors": [
+              1414,
+              1464,
+              1507,
+              1429,
+              1355
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.14334,
+            "n_errors": 7167,
+            "flips_vs_2p": 62,
+            "pair_errors": [
+              1415,
+              1467,
+              1505,
+              1426,
+              1354
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.143,
+            "n_errors": 7150,
+            "flips_vs_2p": 245,
+            "pair_errors": [
+              1409,
+              1467,
+              1496,
+              1425,
+              1353
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 421.07765715400456
+    },
+    {
+      "config": "d5_at_q6_5/Z/r90",
+      "patch": "d5_at_q6_5",
+      "distance": 5,
+      "basis": "Z",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.29028,
+            "n_errors": 14514,
+            "flips_vs_2p": 3,
+            "pair_errors": [
+              2897,
+              2912,
+              2929,
+              2910,
+              2866
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.29068,
+            "n_errors": 14534,
+            "flips_vs_2p": 95,
+            "pair_errors": [
+              2896,
+              2913,
+              2932,
+              2913,
+              2880
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.29034,
+            "n_errors": 14517,
+            "flips_vs_2p": 4,
+            "pair_errors": [
+              2897,
+              2912,
+              2929,
+              2913,
+              2866
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.29038,
+            "n_errors": 14519,
+            "flips_vs_2p": 24,
+            "pair_errors": [
+              2898,
+              2915,
+              2929,
+              2912,
+              2865
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 800.8904093120364
+    },
+    {
+      "config": "d7_at_q6_7/X/r10",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "X",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.02052,
+            "n_errors": 1026,
+            "flips_vs_2p": 21,
+            "pair_errors": [
+              203,
+              205,
+              202,
+              192,
+              224
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.02044,
+            "n_errors": 1022,
+            "flips_vs_2p": 9,
+            "pair_errors": [
+              203,
+              204,
+              203,
+              189,
+              223
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.0204,
+            "n_errors": 1020,
+            "flips_vs_2p": 19,
+            "pair_errors": [
+              203,
+              203,
+              201,
+              188,
+              225
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0206,
+            "n_errors": 1030,
+            "flips_vs_2p": 23,
+            "pair_errors": [
+              207,
+              206,
+              201,
+              191,
+              225
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.02042,
+            "n_errors": 1021,
+            "flips_vs_2p": 34,
+            "pair_errors": [
+              200,
+              204,
+              203,
+              190,
+              224
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0204,
+            "n_errors": 1020,
+            "flips_vs_2p": 23,
+            "pair_errors": [
+              202,
+              203,
+              201,
+              190,
+              224
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.0205,
+            "n_errors": 1025,
+            "flips_vs_2p": 6,
+            "pair_errors": [
+              203,
+              205,
+              203,
+              190,
+              224
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.02048,
+            "n_errors": 1024,
+            "flips_vs_2p": 5,
+            "pair_errors": [
+              203,
+              205,
+              203,
+              190,
+              223
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 196.50064492801903
+    },
+    {
+      "config": "d7_at_q6_7/X/r30",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "X",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.07188,
+            "n_errors": 3594,
+            "flips_vs_2p": 10,
+            "pair_errors": [
+              756,
+              766,
+              668,
+              725,
+              679
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.07202,
+            "n_errors": 3601,
+            "flips_vs_2p": 9,
+            "pair_errors": [
+              756,
+              766,
+              671,
+              725,
+              683
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.07196,
+            "n_errors": 3598,
+            "flips_vs_2p": 70,
+            "pair_errors": [
+              754,
+              766,
+              675,
+              720,
+              683
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.07208,
+            "n_errors": 3604,
+            "flips_vs_2p": 50,
+            "pair_errors": [
+              755,
+              766,
+              671,
+              724,
+              688
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.07188,
+            "n_errors": 3594,
+            "flips_vs_2p": 18,
+            "pair_errors": [
+              752,
+              766,
+              667,
+              726,
+              683
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.072,
+            "n_errors": 3600,
+            "flips_vs_2p": 2,
+            "pair_errors": [
+              756,
+              767,
+              670,
+              725,
+              682
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.072,
+            "n_errors": 3600,
+            "flips_vs_2p": 30,
+            "pair_errors": [
+              756,
+              766,
+              669,
+              725,
+              684
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.07208,
+            "n_errors": 3604,
+            "flips_vs_2p": 46,
+            "pair_errors": [
+              756,
+              765,
+              671,
+              725,
+              687
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 585.0395376450033
+    },
+    {
+      "config": "d7_at_q6_7/X/r50",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "X",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.10544,
+            "n_errors": 5272,
+            "flips_vs_2p": 35,
+            "pair_errors": [
+              1087,
+              1068,
+              1016,
+              1052,
+              1049
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.10578,
+            "n_errors": 5289,
+            "flips_vs_2p": 174,
+            "pair_errors": [
+              1079,
+              1079,
+              1019,
+              1057,
+              1055
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.10556,
+            "n_errors": 5278,
+            "flips_vs_2p": 85,
+            "pair_errors": [
+              1084,
+              1068,
+              1015,
+              1052,
+              1059
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.10562,
+            "n_errors": 5281,
+            "flips_vs_2p": 122,
+            "pair_errors": [
+              1091,
+              1068,
+              1017,
+              1051,
+              1054
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 520.4592040339485
+    },
+    {
+      "config": "d7_at_q6_7/X/r90",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "X",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.18664,
+            "n_errors": 9332,
+            "flips_vs_2p": 0,
+            "pair_errors": [
+              1885,
+              1864,
+              1823,
+              1851,
+              1909
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.18686,
+            "n_errors": 9343,
+            "flips_vs_2p": 23,
+            "pair_errors": [
+              1886,
+              1866,
+              1828,
+              1853,
+              1910
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.18662,
+            "n_errors": 9331,
+            "flips_vs_2p": 9,
+            "pair_errors": [
+              1885,
+              1864,
+              1824,
+              1851,
+              1907
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.18666,
+            "n_errors": 9333,
+            "flips_vs_2p": 19,
+            "pair_errors": [
+              1884,
+              1864,
+              1823,
+              1854,
+              1908
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 1045.687582584971
+    },
+    {
+      "config": "d7_at_q6_7/Z/r10",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "Z",
+      "rounds": 10,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.01668,
+            "n_errors": 834,
+            "flips_vs_2p": 15,
+            "pair_errors": [
+              172,
+              162,
+              170,
+              171,
+              159
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0167,
+            "n_errors": 835,
+            "flips_vs_2p": 22,
+            "pair_errors": [
+              173,
+              162,
+              171,
+              169,
+              160
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.01674,
+            "n_errors": 837,
+            "flips_vs_2p": 16,
+            "pair_errors": [
+              172,
+              163,
+              170,
+              172,
+              160
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.01672,
+            "n_errors": 836,
+            "flips_vs_2p": 21,
+            "pair_errors": [
+              173,
+              162,
+              168,
+              173,
+              160
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.01678,
+            "n_errors": 839,
+            "flips_vs_2p": 2,
+            "pair_errors": [
+              175,
+              162,
+              169,
+              171,
+              162
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.01674,
+            "n_errors": 837,
+            "flips_vs_2p": 2,
+            "pair_errors": [
+              174,
+              162,
+              169,
+              171,
+              161
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.017,
+            "n_errors": 850,
+            "flips_vs_2p": 43,
+            "pair_errors": [
+              175,
+              161,
+              178,
+              174,
+              162
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.01682,
+            "n_errors": 841,
+            "flips_vs_2p": 8,
+            "pair_errors": [
+              175,
+              161,
+              172,
+              172,
+              161
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 196.57693018001737
+    },
+    {
+      "config": "d7_at_q6_7/Z/r30",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "Z",
+      "rounds": 30,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.06692,
+            "n_errors": 3346,
+            "flips_vs_2p": 23,
+            "pair_errors": [
+              627,
+              608,
+              687,
+              711,
+              713
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06678,
+            "n_errors": 3339,
+            "flips_vs_2p": 74,
+            "pair_errors": [
+              629,
+              606,
+              683,
+              707,
+              714
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.06684,
+            "n_errors": 3342,
+            "flips_vs_2p": 85,
+            "pair_errors": [
+              622,
+              605,
+              688,
+              712,
+              715
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06698,
+            "n_errors": 3349,
+            "flips_vs_2p": 126,
+            "pair_errors": [
+              629,
+              613,
+              684,
+              708,
+              715
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.06708,
+            "n_errors": 3354,
+            "flips_vs_2p": 23,
+            "pair_errors": [
+              631,
+              610,
+              689,
+              711,
+              713
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.0671,
+            "n_errors": 3355,
+            "flips_vs_2p": 34,
+            "pair_errors": [
+              630,
+              610,
+              688,
+              710,
+              717
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.06744,
+            "n_errors": 3372,
+            "flips_vs_2p": 95,
+            "pair_errors": [
+              633,
+              606,
+              691,
+              725,
+              717
+            ]
+          },
+          "S5_lopo_nested": {
+            "ler": 0.06724,
+            "n_errors": 3362,
+            "flips_vs_2p": 81,
+            "pair_errors": [
+              633,
+              612,
+              689,
+              712,
+              716
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 584.4222075819853
+    },
+    {
+      "config": "d7_at_q6_7/Z/r50",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "Z",
+      "rounds": 50,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.09388,
+            "n_errors": 4694,
+            "flips_vs_2p": 41,
+            "pair_errors": [
+              903,
+              948,
+              951,
+              926,
+              966
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.09486,
+            "n_errors": 4743,
+            "flips_vs_2p": 182,
+            "pair_errors": [
+              930,
+              955,
+              952,
+              925,
+              981
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.09386,
+            "n_errors": 4693,
+            "flips_vs_2p": 26,
+            "pair_errors": [
+              904,
+              949,
+              951,
+              925,
+              964
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.09502,
+            "n_errors": 4751,
+            "flips_vs_2p": 136,
+            "pair_errors": [
+              916,
+              976,
+              952,
+              928,
+              979
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 547.3034321899759
+    },
+    {
+      "config": "d7_at_q6_7/Z/r90",
+      "patch": "d7_at_q6_7",
+      "distance": 7,
+      "basis": "Z",
+      "rounds": 90,
+      "rungs": {
+        "rung0_word_blind": {
+          "S5_lopo_25k": {
+            "ler": 0.20156,
+            "n_errors": 10078,
+            "flips_vs_2p": 1,
+            "pair_errors": [
+              1978,
+              2029,
+              2154,
+              1986,
+              1931
+            ]
+          }
+        },
+        "rung1_raw_ancilla": {
+          "S5_lopo_25k": {
+            "ler": 0.20162,
+            "n_errors": 10081,
+            "flips_vs_2p": 48,
+            "pair_errors": [
+              1979,
+              2029,
+              2155,
+              1986,
+              1932
+            ]
+          }
+        },
+        "rung2_frame_only": {
+          "S5_lopo_25k": {
+            "ler": 0.20148,
+            "n_errors": 10074,
+            "flips_vs_2p": 3,
+            "pair_errors": [
+              1978,
+              2028,
+              2152,
+              1986,
+              1930
+            ]
+          }
+        },
+        "rung2_raw_plus_frame": {
+          "S5_lopo_25k": {
+            "ler": 0.20158,
+            "n_errors": 10079,
+            "flips_vs_2p": 8,
+            "pair_errors": [
+              1978,
+              2028,
+              2157,
+              1986,
+              1930
+            ]
+          }
+        }
+      },
+      "elapsed_sec": 845.7012987839989
+    }
+  ]
+}

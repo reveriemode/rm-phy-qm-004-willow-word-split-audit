@@ -1,0 +1,38 @@
+{
+  "study_stage": "kill_test_r13_calibration",
+  "zip_path": "data/google_105Q_surface_code_d3_d5_d7.zip",
+  "expected_md5": "21fa6ad35b395d838ebcdbc92e364a12",
+  "seed_range": [10000, 19999],
+  "master_seed": 10001,
+  "neural_seeds": [10001, 10002, 10003],
+  "configs": [
+    "d3_at_q4_5/X/r13",
+    "d3_at_q4_5/Z/r13",
+    "d5_at_q6_5/X/r13",
+    "d5_at_q6_5/Z/r13",
+    "d7_at_q6_7/X/r13",
+    "d7_at_q6_7/Z/r13"
+  ],
+  "splits": [
+    "S0_25k",
+    "S1_even_odd",
+    "S3_intra_block",
+    "S4_lco",
+    "S45_lso",
+    "S5_lopo_25k",
+    "S5_lopo_nested"
+  ],
+  "tier_a_modes": ["A1_pair_mix", "A1_pair_wb", "A2_pair_avg", "A1_hyp", "A2_hyp"],
+  "margins_by_distance": {"3": 0.015, "5": 0.015, "7": 0.025},
+  "k1_static_margin_pp": 0.10,
+  "k1_alt_tost_margin_pp": 0.05,
+  "n_rerand_draws": 10000,
+  "n_boot": 10000,
+  "pretrain_r_pre": 12,
+  "pretrain_shots_per_block": 12000,
+  "pretrain_steps": 350,
+  "finetune_steps": 250,
+  "batch_size": 512,
+  "hidden_dim": 96,
+  "max_workers": 6
+}

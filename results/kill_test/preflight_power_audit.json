@@ -1,0 +1,63 @@
+{
+  "twin_estimator_checks": {
+    "null_with_drift_and_batch": {
+      "true_deltaR_pp": 0.0,
+      "true_deltaT_pp": 0.0,
+      "est_beta_static_r1_10_pp": -0.49076851851851844,
+      "est_beta_alt_marg_r1_10_pp": 0.5098402777777779,
+      "est_tl_static_S_pp": -0.2461899166177442,
+      "est_tl_alt_A_pp": 0.08941379553683723,
+      "p_rerand_static_gt_0": 0.8807798050487378,
+      "p_rerand_static_gt_0.10pp": 0.918270432391902,
+      "p_rerand_alt_tost_0.05pp": 0.7908022994251437,
+      "burst_cut_frac": 0.06396000000000002
+    },
+    "moderate_asym_0.5pp": {
+      "true_deltaR_pp": 0.49999999999999994,
+      "true_deltaT_pp": 0.2,
+      "est_beta_static_r1_10_pp": 0.6343268518518517,
+      "est_beta_alt_marg_r1_10_pp": 0.5261451388888891,
+      "est_tl_static_S_pp": 0.34324396094000986,
+      "est_tl_alt_A_pp": 0.3579064423629277,
+      "p_rerand_static_gt_0": 0.07198200449887528,
+      "p_rerand_static_gt_0.10pp": 0.11297175706073481,
+      "p_rerand_alt_tost_0.05pp": 0.8000499875031242,
+      "burst_cut_frac": 0.06396000000000002
+    },
+    "strong_asym_1.5pp": {
+      "true_deltaR_pp": 1.5,
+      "true_deltaT_pp": 0.5,
+      "est_beta_static_r1_10_pp": 2.6530120370370374,
+      "est_beta_alt_marg_r1_10_pp": 0.5569090277777777,
+      "est_tl_static_S_pp": 1.4117835945985,
+      "est_tl_alt_A_pp": 1.0485691428491586,
+      "p_rerand_static_gt_0": 0.00024993751562109475,
+      "p_rerand_static_gt_0.10pp": 0.00024993751562109475,
+      "p_rerand_alt_tost_0.05pp": 0.815296175956011,
+      "burst_cut_frac": 0.06396000000000002
+    }
+  },
+  "h2b_tost_power": {
+    "3": {
+      "n_shots": 1200000,
+      "margin_m": 0.015,
+      "se_log_ratio": 0.0015411035007422442,
+      "half_width_95": 0.0030205628614547986,
+      "tost_power_at_zero_leak": 1.0
+    },
+    "5": {
+      "n_shots": 800000,
+      "margin_m": 0.015,
+      "se_log_ratio": 0.0021114765765533213,
+      "half_width_95": 0.0041384940900445095,
+      "tost_power_at_zero_leak": 1.0
+    },
+    "7": {
+      "n_shots": 400000,
+      "margin_m": 0.025,
+      "se_log_ratio": 0.0039520940802374145,
+      "half_width_95": 0.007746104397265333,
+      "tost_power_at_zero_leak": 1.0
+    }
+  }
+}

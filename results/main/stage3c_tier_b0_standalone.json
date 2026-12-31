@@ -1,0 +1,497 @@
+{
+  "elapsed_sec": 2167.2744166699704,
+  "configs": [
+    {
+      "config": "d3_at_q4_5/X/r10",
+      "patch": "d3_at_q4_5",
+      "basis": "X",
+      "rounds": 10,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.08384,
+          "n_errors": 4192,
+          "pair_errors": [
+            831,
+            826,
+            861,
+            861,
+            813
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.08198,
+          "n_errors": 4099,
+          "pair_errors": [
+            839,
+            815,
+            824,
+            817,
+            804
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.08264,
+          "n_errors": 4132,
+          "pair_errors": [
+            831,
+            821,
+            832,
+            823,
+            825
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q4_5/X/r30",
+      "patch": "d3_at_q4_5",
+      "basis": "X",
+      "rounds": 30,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.22648,
+          "n_errors": 11324,
+          "pair_errors": [
+            2277,
+            2204,
+            2228,
+            2300,
+            2315
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.22492,
+          "n_errors": 11246,
+          "pair_errors": [
+            2269,
+            2220,
+            2234,
+            2245,
+            2278
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.22764,
+          "n_errors": 11382,
+          "pair_errors": [
+            2293,
+            2233,
+            2262,
+            2284,
+            2310
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q4_5/X/r50",
+      "patch": "d3_at_q4_5",
+      "basis": "X",
+      "rounds": 50,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.312,
+          "n_errors": 15600,
+          "pair_errors": [
+            3164,
+            3062,
+            3090,
+            3159,
+            3125
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.30966,
+          "n_errors": 15483,
+          "pair_errors": [
+            3167,
+            3046,
+            3054,
+            3149,
+            3067
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.31026,
+          "n_errors": 15513,
+          "pair_errors": [
+            3115,
+            3053,
+            3095,
+            3196,
+            3054
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q4_5/Z/r10",
+      "patch": "d3_at_q4_5",
+      "basis": "Z",
+      "rounds": 10,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.07102,
+          "n_errors": 3551,
+          "pair_errors": [
+            699,
+            724,
+            714,
+            709,
+            705
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.06996,
+          "n_errors": 3498,
+          "pair_errors": [
+            703,
+            713,
+            703,
+            692,
+            687
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.06962,
+          "n_errors": 3481,
+          "pair_errors": [
+            709,
+            711,
+            705,
+            679,
+            677
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q4_5/Z/r30",
+      "patch": "d3_at_q4_5",
+      "basis": "Z",
+      "rounds": 30,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.19228,
+          "n_errors": 9614,
+          "pair_errors": [
+            1935,
+            1951,
+            1939,
+            1921,
+            1868
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.19268,
+          "n_errors": 9634,
+          "pair_errors": [
+            1944,
+            1939,
+            1898,
+            1950,
+            1903
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.19232,
+          "n_errors": 9616,
+          "pair_errors": [
+            1917,
+            1951,
+            1940,
+            1915,
+            1893
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q4_5/Z/r50",
+      "patch": "d3_at_q4_5",
+      "basis": "Z",
+      "rounds": 50,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.31756,
+          "n_errors": 15878,
+          "pair_errors": [
+            3204,
+            3204,
+            3241,
+            3086,
+            3143
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.31664,
+          "n_errors": 15832,
+          "pair_errors": [
+            3192,
+            3150,
+            3203,
+            3139,
+            3148
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.31788,
+          "n_errors": 15894,
+          "pair_errors": [
+            3222,
+            3174,
+            3216,
+            3106,
+            3176
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/X/r10",
+      "patch": "d3_at_q6_7",
+      "basis": "X",
+      "rounds": 10,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.12244,
+          "n_errors": 6122,
+          "pair_errors": [
+            1261,
+            1132,
+            1264,
+            1179,
+            1286
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.12222,
+          "n_errors": 6111,
+          "pair_errors": [
+            1254,
+            1134,
+            1281,
+            1179,
+            1263
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.12246,
+          "n_errors": 6123,
+          "pair_errors": [
+            1237,
+            1148,
+            1271,
+            1181,
+            1286
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/X/r30",
+      "patch": "d3_at_q6_7",
+      "basis": "X",
+      "rounds": 30,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.31884,
+          "n_errors": 15942,
+          "pair_errors": [
+            3148,
+            3266,
+            3219,
+            3204,
+            3105
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.31562,
+          "n_errors": 15781,
+          "pair_errors": [
+            3078,
+            3230,
+            3224,
+            3211,
+            3038
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.31482,
+          "n_errors": 15741,
+          "pair_errors": [
+            3097,
+            3245,
+            3175,
+            3186,
+            3038
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/X/r50",
+      "patch": "d3_at_q6_7",
+      "basis": "X",
+      "rounds": 50,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.43246,
+          "n_errors": 21623,
+          "pair_errors": [
+            4334,
+            4385,
+            4348,
+            4238,
+            4318
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.42756,
+          "n_errors": 21378,
+          "pair_errors": [
+            4300,
+            4325,
+            4275,
+            4217,
+            4261
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.42884,
+          "n_errors": 21442,
+          "pair_errors": [
+            4384,
+            4334,
+            4281,
+            4246,
+            4197
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/Z/r10",
+      "patch": "d3_at_q6_7",
+      "basis": "Z",
+      "rounds": 10,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.09624,
+          "n_errors": 4812,
+          "pair_errors": [
+            1011,
+            921,
+            937,
+            950,
+            993
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.09386,
+          "n_errors": 4693,
+          "pair_errors": [
+            964,
+            913,
+            932,
+            905,
+            979
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.0944,
+          "n_errors": 4720,
+          "pair_errors": [
+            971,
+            923,
+            914,
+            912,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/Z/r30",
+      "patch": "d3_at_q6_7",
+      "basis": "Z",
+      "rounds": 30,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.27856,
+          "n_errors": 13928,
+          "pair_errors": [
+            2751,
+            2769,
+            2779,
+            2827,
+            2802
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.2761,
+          "n_errors": 13805,
+          "pair_errors": [
+            2714,
+            2692,
+            2789,
+            2813,
+            2797
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.27586,
+          "n_errors": 13793,
+          "pair_errors": [
+            2724,
+            2711,
+            2771,
+            2806,
+            2781
+          ]
+        }
+      }
+    },
+    {
+      "config": "d3_at_q6_7/Z/r50",
+      "patch": "d3_at_q6_7",
+      "basis": "Z",
+      "rounds": 50,
+      "splits": {
+        "S1_even_odd": {
+          "ler": 0.4179,
+          "n_errors": 20895,
+          "pair_errors": [
+            4218,
+            4152,
+            4155,
+            4207,
+            4163
+          ]
+        },
+        "S45_lso": {
+          "ler": 0.41738,
+          "n_errors": 20869,
+          "pair_errors": [
+            4163,
+            4200,
+            4155,
+            4210,
+            4141
+          ]
+        },
+        "S5_lopo_25k": {
+          "ler": 0.4168,
+          "n_errors": 20840,
+          "pair_errors": [
+            4192,
+            4220,
+            4090,
+            4233,
+            4105
+          ]
+        }
+      }
+    }
+  ]
+}

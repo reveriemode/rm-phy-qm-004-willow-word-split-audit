@@ -1,0 +1,91 @@
+{
+  "archive_md5": {
+    "size_bytes": 5716907033,
+    "md5": "21fa6ad35b395d838ebcdbc92e364a12",
+    "size_ok": 1,
+    "md5_ok": 1
+  },
+  "configs_total": 420,
+  "configs_constant_blocks_ok": 420,
+  "configs_complement_pairs_ok": 420,
+  "configs_3class_checked": 84,
+  "configs_3class_ok": 84,
+  "word_reuse_summary": {
+    "3": {
+      "mean_even_word_bit": 0.4452674897119342,
+      "total_block_draws": 2700,
+      "unique_within_patch_basis": 2330,
+      "within_patch_basis_reuse_rate": 0.13703703703703707,
+      "unique_across_distance": 512
+    },
+    "5": {
+      "mean_even_word_bit": 0.4768,
+      "total_block_draws": 1200,
+      "unique_within_patch_basis": 1200,
+      "within_patch_basis_reuse_rate": 0.0,
+      "unique_across_distance": 1200
+    },
+    "7": {
+      "mean_even_word_bit": 0.48965986394557814,
+      "total_block_draws": 300,
+      "unique_within_patch_basis": 300,
+      "within_patch_basis_reuse_rate": 0.0,
+      "unique_across_distance": 300
+    }
+  },
+  "kill_test_m2d_parity": {
+    "d3_at_q4_5/X/r13": {
+      "n_shots": 50000,
+      "n_detectors": 104,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    },
+    "d3_at_q4_5/Z/r13": {
+      "n_shots": 50000,
+      "n_detectors": 104,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    },
+    "d5_at_q6_5/X/r13": {
+      "n_shots": 50000,
+      "n_detectors": 312,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    },
+    "d5_at_q6_5/Z/r13": {
+      "n_shots": 50000,
+      "n_detectors": 312,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    },
+    "d7_at_q6_7/X/r13": {
+      "n_shots": 50000,
+      "n_detectors": 624,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    },
+    "d7_at_q6_7/Z/r13": {
+      "n_shots": 50000,
+      "n_detectors": 624,
+      "det_bit_mismatches": 0,
+      "obs_bit_mismatches": 0
+    }
+  },
+  "synthetic_gap_and_mwpm_checks": {
+    "d3_at_q4_5/X/r30": {
+      "gap_parity_mismatches": 0,
+      "ler_mwpm_1pass_si1000": 0.022,
+      "ler_mwpm_2pass_corr_si1000": 0.0179
+    },
+    "d5_at_q6_5/X/r30": {
+      "gap_parity_mismatches": 0,
+      "ler_mwpm_1pass_si1000": 0.0037,
+      "ler_mwpm_2pass_corr_si1000": 0.0013
+    },
+    "d7_at_q6_7/X/r30": {
+      "gap_parity_mismatches": 0,
+      "ler_mwpm_1pass_si1000": 0.001,
+      "ler_mwpm_2pass_corr_si1000": 0.0002
+    }
+  }
+}

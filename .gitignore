@@ -1,0 +1,28 @@
+# Python & build caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Raw public Zenodo archives & transient model checkpoints (never committed to Git)
+data/
+*.pt
+*.pth
+*.ckpt
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# Private lab governance & author pre-read course (excluded from standalone public repo export)
+internal/

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or paper in your research, please cite it using the metadata below."
+title: "Preparation Words Shift Early Willow Syndromes Without Biasing Fitted-DEM Splits"
+type: software
+authors:
+  - family-names: "Khan"
+    given-names: "Mohammed Sameer"
+    affiliation: "Reverie Mode"
+    email: "sameer@reveriemode.org"
+license: "MIT"
+url: "https://reveriemode.org/research/quantum/004-willow-word-split-audit"
+repository-code: "https://github.com/reveriemode/rm-phy-qm-004-willow-word-split-audit"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Khan"
+      given-names: "Mohammed Sameer"
+      affiliation: "Reverie Mode"
+  title: "Preparation Words Shift Early Willow Syndromes Without Biasing Fitted-DEM Splits"
+  year: 2027
+  institution:
+    name: "Reverie Mode"
