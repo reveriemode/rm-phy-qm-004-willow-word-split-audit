@@ -44,7 +44,7 @@ def _setup_rc() -> None:
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "pdf.fonttype": 42,
-            "svg.fonttype": "none",
+            "svg.fonttype": "path",
         }
     )
 
