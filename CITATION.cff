@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or paper in your research, please cite it using the metadata below."
-title: "Preparation Words Shift Early Willow Syndromes Without Biasing Fitted-DEM Splits"
+title: "Is There Train/Test Leakage in Google's Willow Data? Preparation Bitstrings Shift Early Syndromes but Not Fitted Error-Model Scores"
 type: software
 authors:
   - family-names: "Khan"
@@ -16,7 +16,7 @@ preferred-citation:
     - family-names: "Khan"
       given-names: "Mohammed Sameer"
       affiliation: "Reverie Mode"
-  title: "Preparation Words Shift Early Willow Syndromes Without Biasing Fitted-DEM Splits"
-  year: 2027
+  title: "Is There Train/Test Leakage in Google's Willow Data? Preparation Bitstrings Shift Early Syndromes but Not Fitted Error-Model Scores"
+  year: 2026
   institution:
     name: "Reverie Mode"

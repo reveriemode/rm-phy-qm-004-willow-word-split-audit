@@ -59,15 +59,17 @@ def _save_fig(fig: plt.Figure, name: str, pdf_dir: Path, svg_dir: Path) -> None:
 
 def make_fig0_mechanism(pdf_dir: Path, svg_dir: Path) -> None:
     """Figure 1: Native 5.5-in schematic of Willow block-word layout, 3-class XZZX law, and split ladder."""
-    fig = plt.figure(figsize=(5.5, 2.68))
-    gs = gridspec.GridSpec(2, 2, height_ratios=[0.95, 1.35], hspace=0.18, wspace=0.14)
+    fig = plt.figure(figsize=(5.5, 2.74))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
+    gs = gridspec.GridSpec(2, 2, height_ratios=[0.96, 1.38], hspace=0.18, wspace=0.10,
+                           left=0.01, right=0.99, top=0.98, bottom=0.02)
 
     # Panel A (full width): 10 x 5,000-shot Willow file structure
     ax = fig.add_subplot(gs[0, :])
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
+    ax.set_xlim(-0.12, 10.12)
+    ax.set_ylim(-0.2, 10.2)
     ax.axis("off")
-    ax.text(0.0, 9.2, "A. Willow File Layout: 10 Contiguous 5,000-Shot Blocks (5 Complement Pairs)",
+    ax.text(0.0, 9.3, "A. Willow File Layout: 10 Contiguous 5,000-Shot Blocks (5 Complement Pairs)",
             fontsize=8.0, fontweight="bold", color=C_MAROON)
     pair_cols = [C_MAROON, C_NAVY, C_TEAL, C_OCHRE, C_PURPLE]
     for b in range(10):
@@ -75,33 +77,30 @@ def make_fig0_mechanism(pdf_dir: Path, svg_dir: Path) -> None:
         is_comp = (b % 2) == 1
         x0 = 0.08 + b * 0.985
         rect = patches.FancyBboxPatch(
-            (x0, 4.9), 0.88, 3.2, boxstyle="round,pad=0.06",
+            (x0, 4.9), 0.86, 3.2, boxstyle="round,pad=0.06",
             facecolor=pair_cols[p], alpha=0.40 if is_comp else 0.90, edgecolor="#222222", linewidth=0.6
         )
         ax.add_patch(rect)
         lbl = f"$\\bar{{w}}_{p}$" if is_comp else f"$w_{p}$"
-        ax.text(x0 + 0.44, 6.5, lbl, ha="center", va="center", fontsize=7.5,
+        ax.text(x0 + 0.43, 6.5, lbl, ha="center", va="center", fontsize=7.5,
                 color="black" if is_comp else "white", fontweight="bold")
-        ax.text(x0 + 0.44, 4.35, f"B{b}", ha="center", va="top", fontsize=7.0, color=C_SLATE)
+        ax.text(x0 + 0.43, 4.35, f"B{b}", ha="center", va="top", fontsize=7.0, color=C_SLATE)
 
-    # BOTH complement and word-pair boundaries explicitly note "time step"!
-    # Use purely vertical arrows straight into the empty gaps B0/B1 (x=1.01) and B5/B6 (x=5.94)
-    # so zero arrows can ever cross a block label.
-    ax.text(0.05, 0.02, "Complement boundary: time step,\nsame $S_{\\mathrm{comm}}$, flipped $\\ell_0$",
+    ax.text(0.05, 0.0, "Complement boundary: time step,\nsame $S_{\\mathrm{comm}}$, flipped $\\ell_0$",
             ha="left", va="bottom", fontsize=7.0, color=C_NAVY)
-    ax.annotate("", xy=(1.01, 4.72), xytext=(1.01, 2.95),
+    ax.annotate("", xy=(1.00, 4.72), xytext=(1.00, 2.95),
                 arrowprops={"arrowstyle": "->", "color": C_NAVY, "lw": 0.95})
-    ax.text(5.10, 0.02, "Word-pair boundary: time step\n+ new $S_{\\mathrm{comm}}$ pattern",
+    ax.text(5.10, 0.0, "Word-pair boundary: time step\n+ new $S_{\\mathrm{comm}}$ pattern",
             ha="left", va="bottom", fontsize=7.0, color=C_MAROON)
-    ax.annotate("", xy=(5.94, 4.72), xytext=(5.94, 2.95),
+    ax.annotate("", xy=(5.93, 4.72), xytext=(5.93, 2.95),
                 arrowprops={"arrowstyle": "->", "color": C_MAROON, "lw": 0.95})
 
     # Panel B (bottom-left): Exact 3-Class XZZX Ancilla Structure
     ax = fig.add_subplot(gs[1, 0])
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
+    ax.set_xlim(-0.18, 10.18)
+    ax.set_ylim(-0.18, 10.2)
     ax.axis("off")
-    ax.text(0.0, 9.3, "B. XZZX Check-Qubit Classes", fontsize=8.0, fontweight="bold", color=C_MAROON)
+    ax.text(0.0, 9.35, "B. XZZX Check-Qubit Classes", fontsize=8.0, fontweight="bold", color=C_MAROON)
     boxes_b = [
         (6.2, C_MAROON, "Static $S_{\\mathrm{comm}}$ (w2 & w4)",
          "Fixed bit $y_a$; shifts $\\propto (\\Delta R{+} \\Delta T)\\lambda_a^{t-1}$"),
@@ -112,19 +111,19 @@ def make_fig0_mechanism(pdf_dir: Path, svg_dir: Path) -> None:
     ]
     for y0, col, title, desc in boxes_b:
         rect = patches.FancyBboxPatch(
-            (0.05, y0), 9.85, 2.55, boxstyle="round,pad=0.08",
+            (0.08, y0), 9.84, 2.55, boxstyle="round,pad=0.08",
             facecolor=C_IVORY, edgecolor=col, linewidth=1.0
         )
         ax.add_patch(rect)
-        ax.text(0.28, y0 + 1.58, title, fontsize=7.1, fontweight="bold", color=col)
-        ax.text(0.28, y0 + 0.38, desc, fontsize=6.8, color="#222222")
+        ax.text(0.32, y0 + 1.58, title, fontsize=7.1, fontweight="bold", color=col)
+        ax.text(0.32, y0 + 0.38, desc, fontsize=6.9, color="#222222")
 
     # Panel C (bottom-right): Matched 25k-Fit Split Ladder
     ax = fig.add_subplot(gs[1, 1])
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
+    ax.set_xlim(-0.18, 10.18)
+    ax.set_ylim(-0.18, 10.2)
     ax.axis("off")
-    ax.text(0.0, 9.3, "C. Matched 25k-Fit Split Ladder", fontsize=8.0, fontweight="bold", color=C_MAROON)
+    ax.text(0.0, 9.35, "C. Matched 25k-Fit Split Ladder", fontsize=8.0, fontweight="bold", color=C_MAROON)
     boxes_c = [
         (6.8, "#8C2D19", "S0 In-Sample (25k / 50k)", "Train = test (overfit ceiling)"),
         (4.6, C_OCHRE, "S1 Even/Odd & S2 Random", "All 10 blocks seen in train & test"),
@@ -133,12 +132,12 @@ def make_fig0_mechanism(pdf_dir: Path, svg_dir: Path) -> None:
     ]
     for y0, col, title, desc in boxes_c:
         rect = patches.FancyBboxPatch(
-            (0.1, y0), 9.75, 1.85, boxstyle="round,pad=0.08",
+            (0.08, y0), 9.84, 1.85, boxstyle="round,pad=0.08",
             facecolor=col, alpha=0.12, edgecolor=col, linewidth=0.95
         )
         ax.add_patch(rect)
-        ax.text(0.35, y0 + 1.12, title, fontsize=7.2, fontweight="bold", color=col)
-        ax.text(0.35, y0 + 0.25, desc, fontsize=7.0, color="#222222")
+        ax.text(0.34, y0 + 1.12, title, fontsize=7.2, fontweight="bold", color=col)
+        ax.text(0.34, y0 + 0.25, desc, fontsize=7.0, color="#222222")
 
     _save_fig(fig, "fig0_conceptual_mechanism", pdf_dir, svg_dir)
 
@@ -149,8 +148,8 @@ def make_fig1_rq1_physics(summary: dict, supp: dict, pdf_dir: Path, svg_dir: Pat
     rq1 = summary["rq1"]
     rq1_s = supp["rq1_full_scope"]
     r1_tr = supp["round1_srand_transient"]["by_distance"]
-    fig, axes = plt.subplots(2, 2, figsize=(5.5, 3.56))
-    fig.subplots_adjust(wspace=0.33, hspace=0.62)
+    fig, axes = plt.subplots(2, 2, figsize=(5.5, 3.38))
+    fig.subplots_adjust(wspace=0.33, hspace=0.64)
 
     # Panel A (top-left): Static vs Alternating early-bulk contrasts + 24-qubit control
     ax = axes[0, 0]
@@ -201,7 +200,7 @@ def make_fig1_rq1_physics(summary: dict, supp: dict, pdf_dir: Path, svg_dir: Pat
             ax.plot(ts, ya, "--", color=C_SLATE, linewidth=0.95, label="d=5 Alt")
     ax.axhline(0.0, color="#666666", linewidth=0.6)
     ax.set_xlabel("Cycle $t$ ($R \\geq 30$)", labelpad=2.0)
-    ax.set_ylabel("Static Contrast (pp)")
+    ax.set_ylabel("Check Contrast (pp)")
     ax.set_title("B. Word-Lock Decay Across Cycles")
     ax.set_xlim(0.5, 30.5)
     ax.set_ylim(-0.18, 2.35)
@@ -277,19 +276,19 @@ def make_fig2_split_leakage(summary: dict, supp: dict, pdf_dir: Path, svg_dir: P
     ta_lad = summary["tier_a"]["split_contrasts"]
     bc_lad = summary["neural_and_rq3"]["tiers_bc"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.70), gridspec_kw={"width_ratios": [1.45, 1.0]})
-    fig.subplots_adjust(wspace=0.28)
+    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.60), gridspec_kw={"width_ratios": [1.48, 1.0]})
+    fig.subplots_adjust(wspace=0.28, top=0.80)
 
     ax = axes[0]
     row_specs = [
         ("A1-Pair-Mix", "ta", "A1_pair_mix"),
-        ("A1-Pair-WB", "ta", "A1_pair_wb"),
+        ("A1-Pair-WB$^\\dagger$", "ta", "A1_pair_wb"),
         ("A2-Pair-Avg", "ta", "A2_pair_avg"),
         ("A1-Hyp", "ta", "A1_hyp"),
         ("A2-Hyp", "ta", "A2_hyp"),
         ("B-Guided", "b", "B_guided"),
-        ("B2 Multi-Rd", "b2", "B2"),
-        ("B0 Stand. (d3)", "b0", "B0"),
+        ("B2 Multi-Rd*", "b2", "B2"),
+        ("B0 Stand. (d3)*", "b0", "B0"),
         ("C1-Logistic", "c", "C1_logistic"),
         ("C2-MLP", "c", "C2_mlp"),
     ]
@@ -301,7 +300,7 @@ def make_fig2_split_leakage(summary: dict, supp: dict, pdf_dir: Path, svg_dir: P
     ax.axvspan(1.5, 2.5, color=C_NAVY, alpha=0.06)
     ax.axvline(0.0, color="#333333", linewidth=0.75, linestyle="--")
 
-    offsets = {"3": 0.24, "5": 0.0, "7": -0.24}
+    offsets = {"3": 0.25, "5": 0.0, "7": -0.25}
     colors = {"3": C_MAROON, "5": C_NAVY, "7": C_OCHRE}
     markers = {"3": "o", "5": "s", "7": "^"}
 
@@ -322,25 +321,25 @@ def make_fig2_split_leakage(summary: dict, supp: dict, pdf_dir: Path, svg_dir: P
             est, lo, hi = rec["log_ratio_pct"], rec["ci95_lo_pct"], rec["ci95_hi_pct"]
             ax.errorbar(
                 est, yc + offsets[d], xerr=[[max(0.0, est - lo)], [max(0.0, hi - est)]],
-                fmt=markers[d], color=colors[d], markersize=3.5, elinewidth=0.95, capsize=1.8,
+                fmt=markers[d], color=colors[d], markersize=2.7, elinewidth=0.95, capsize=1.7,
                 label=f"d={d}" if idx == 0 else None,
             )
             if (key, d) in bounded_cells:
                 if est < -0.05:
-                    ax.text(lo - 0.08, yc + offsets[d], "$\\ddagger$", va="center", ha="right",
+                    ax.text(lo - 0.09, yc + offsets[d], "$\\ddagger$", va="center", ha="right",
                             fontsize=7.0, color=colors[d], fontweight="bold")
                 else:
-                    ax.text(hi + 0.08, yc + offsets[d], "$\\ddagger$", va="center", ha="left",
+                    ax.text(hi + 0.09, yc + offsets[d], "$\\ddagger$", va="center", ha="left",
                             fontsize=7.0, color=colors[d], fontweight="bold")
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels([r[0] for r in row_specs])
     ax.set_xlabel("LOPO vs. Even/Odd Log-Ratio (%)")
-    ax.set_title("A. Split Audit (Rao-Wu 95% CIs)")
-    ax.set_xlim(-3.2, 3.0)
+    ax.set_title("A. Split Audit (Rao-Wu 95% CIs)", pad=26)
+    ax.set_xlim(-2.9, 2.9)
     ax.legend(
-        frameon=True, facecolor="white", edgecolor="#CCCCCC", framealpha=0.96,
-        loc="upper left", handlelength=1.0, labelspacing=0.2, borderpad=0.35
+        frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.01),
+        ncol=3, handlelength=1.0, columnspacing=0.9, handletextpad=0.35, labelspacing=0.22, fontsize=6.6
     )
 
     # Panel B: d=7 Matched 25k-Fit Split Ladder
@@ -410,7 +409,7 @@ def make_fig3_local_and_probe(summary: dict, supp: dict, pdf_dir: Path, svg_dir:
     ax.set_xticks([0, 1, 2, 3.5, 4.5, 5.5])
     ax.set_xticklabels(["A1-P\nS5/S1", "A1-P\nLSO", "A2-H\nS5/S1", "d=3", "d=5", "d=7"])
     ax.text(1.0, 3.25, "$R{=}10, d{=}7$ ($t_8$)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_MAROON)
-    ax.text(4.5, 3.25, "Local 2.5k (196c)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_NAVY)
+    ax.text(4.5, 3.25, "Local 2.5k (196 runs)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_NAVY)
     ax.set_ylabel("Log-Ratio LER Shift (%)")
     ax.set_title("A. Short-Depth & Local 2.5k Shifts")
     ax.set_ylim(-3.55, 3.45)
@@ -441,8 +440,8 @@ def make_fig4_rq3_and_scaling(summary: dict, supp: dict, pdf_dir: Path, svg_dir:
     m48 = supp["matched48_neural"]
     q_dem = supp["rq3_dem_rw"]
     rq3_g = supp["rq3_gru_all_arms_s5_25k"]
-    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.35), gridspec_kw={"width_ratios": [1.05, 1.15]})
-    fig.subplots_adjust(wspace=0.32)
+    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.28), gridspec_kw={"width_ratios": [1.05, 1.15]})
+    fig.subplots_adjust(wspace=0.36)
 
     # Panel A: Relative per-cycle eps_MLE vs MWPM-2p (%) on matched 48 configs (cleanly separates ALL curves!)
     ax = axes[0]
@@ -466,13 +465,14 @@ def make_fig4_rq3_and_scaling(summary: dict, supp: dict, pdf_dir: Path, svg_dir:
         ("Libra-RL*", _rel_vs_2p("ship_libra_rl"), "#222222", ":*"),
     ]
     for lbl, ys, col, sty in lines:
-        ax.plot(ds, ys, sty, color=col, linewidth=1.25, markersize=4.0, label=lbl)
+        ax.plot(ds, ys, sty, color=col, linewidth=1.25, markersize=3.8, label=lbl)
     ax.set_xticks(ds)
     ax.set_xticklabels(["d=3", "d=5", "d=7"])
+    ax.set_xlim(2.7, 7.3)
     ax.set_ylabel("$\\varepsilon_{\\mathrm{MLE}}$ vs. MWPM-2p (%)")
-    ax.set_title("A. Matched 48-Config Accuracy")
-    ax.set_ylim(-36, 118)
-    ax.legend(frameon=False, loc="upper left", ncol=2, handlelength=1.1, columnspacing=0.5, labelspacing=0.16)
+    ax.set_title("A. Matched 48-Run Accuracy")
+    ax.set_ylim(-32, 106)
+    ax.legend(frameon=False, loc="upper left", ncol=1, handlelength=1.15, labelspacing=0.14, fontsize=6.4)
 
     # Panel B: RQ3 5-arm LOPO Calibration (Rao-Wu 95% CIs)
     ax = axes[1]
@@ -539,9 +539,15 @@ def main() -> None:
                 "bulk_all_word_id_pct": 100.0 * supp["rq1_full_scope"][d]["bulk_all_ancillas"]["word_share_id"],
                 "bulk_all_nonword_drift_id_pct": 100.0 * supp["rq1_full_scope"][d]["bulk_all_ancillas"]["non_word_drift_share_id"],
                 "bulk_all_nonword_drift_ci95": [100.0 * v for v in supp["rq1_full_scope"][d]["bulk_all_ancillas"]["non_word_drift_share_id_ci95"]],
-                "half_life_rounds": supp["rq1_full_scope"][d]["half_life_nls_t1_25"],
+                "half_life_rounds": summary["rq1"]["by_distance"][d]["decay_fit"]["half_life_rounds"],
                 "decay_t": summary["rq1"]["by_distance"][d]["decay_curve_r30plus"]["t"][:31],
                 "decay_static_pp": summary["rq1"]["by_distance"][d]["decay_curve_r30plus"]["beta_static_pp"][:31],
+                "probe_acc_pct": {
+                    "shot1": 100.0 * summary["rq1"]["by_distance"][d]["heldout_ancilla_probe"]["static_acc_1shot"],
+                    "shot50": 100.0 * summary["rq1"]["by_distance"][d]["heldout_ancilla_probe"]["static_acc_50shot"],
+                    "shot250": 100.0 * summary["rq1"]["by_distance"][d]["heldout_ancilla_probe"]["static_acc_250shot"],
+                    "rand_placebo_50": 100.0 * summary["rq1"]["by_distance"][d]["heldout_ancilla_probe"]["rand_placebo_acc_50shot"],
+                },
             }
             for d in ("3", "5", "7")
         },
