@@ -184,8 +184,8 @@ def make_fig1_rq1_physics(summary: dict, supp: dict, pdf_dir: Path, svg_dir: Pat
     ax.set_xticklabels(cats)
     ax.set_ylabel("Early Contrast (pp)")
     ax.set_title("A. Static vs. Alternating ($t{\\in}[1,10]$)")
-    ax.set_ylim(-0.15, 1.75)
-    ax.legend(frameon=False, loc="upper right", handlelength=1.1, borderpad=0.2)
+    ax.set_ylim(-0.15, 1.98)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.01, 1.02), ncol=2, handlelength=1.0, columnspacing=0.65, borderpad=0.15)
 
     # Panel B (top-right): Exponential word-lock decay (clean, NO overlapping inset!)
     ax = axes[0, 1]
@@ -203,8 +203,8 @@ def make_fig1_rq1_physics(summary: dict, supp: dict, pdf_dir: Path, svg_dir: Pat
     ax.set_ylabel("Check Contrast (pp)")
     ax.set_title("B. Word-Lock Decay Across Cycles")
     ax.set_xlim(0.5, 30.5)
-    ax.set_ylim(-0.18, 2.35)
-    ax.legend(frameon=False, loc="upper right", handlelength=1.3, labelspacing=0.25)
+    ax.set_ylim(-0.18, 2.55)
+    ax.legend(frameon=False, loc="upper right", handlelength=1.3, labelspacing=0.22)
 
     # Panel C (bottom-left): Symmetric Identified Law-2 Pure Word Share (with 95% config-bootstrap CIs; Drift+Boundary = 100% - Word)
     ax = axes[1, 0]
@@ -408,8 +408,9 @@ def make_fig3_local_and_probe(summary: dict, supp: dict, pdf_dir: Path, svg_dir:
     ax.axhline(0.0, color="#333333", linewidth=0.7)
     ax.set_xticks([0, 1, 2, 3.5, 4.5, 5.5])
     ax.set_xticklabels(["A1-P\nS5/S1", "A1-P\nLSO", "A2-H\nS5/S1", "d=3", "d=5", "d=7"])
-    ax.text(1.0, 3.25, "$R{=}10, d{=}7$ ($t_8$)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_MAROON)
-    ax.text(4.5, 3.25, "Local 2.5k (196 runs)", ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_NAVY)
+    ax.text(1.0, 3.25, "$R{=}10, d{=}7$ ($t_8$)", ha="center", va="top", fontsize=6.7, fontweight="bold", color=C_MAROON)
+    ax.text(4.5, 3.25, "Local 2.5k\n(196 runs)", ha="center", va="top", fontsize=6.7, fontweight="bold", color=C_NAVY)
+    ax.set_xlim(-0.65, 6.25)
     ax.set_ylabel("Log-Ratio LER Shift (%)")
     ax.set_title("A. Short-Depth & Local 2.5k Shifts")
     ax.set_ylim(-3.55, 3.45)
