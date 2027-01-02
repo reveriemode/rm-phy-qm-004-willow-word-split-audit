@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Reverie Mode Technical Report <code>RM-PHY-QM-004</code></strong><br />
+  <strong>Reverie Mode &middot; Tier 2: Open Tool &amp; Benchmark &middot; <code>RM-PHY-QM-004</code></strong><br />
   <a href="https://reveriemode.org/research/quantum/004-willow-word-split-audit"><strong>Research Page</strong></a> &middot;
   <a href="https://reveriemode.org/research/quantum/004-willow-word-split-audit/course"><strong>Interactive Course</strong></a> &middot;
   <a href="paper/main.pdf"><strong>Paper (PDF)</strong></a> &middot;
@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6E1423.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Release%20Tier-Tier%202%3A%20Open%20Tool%20%26%20Benchmark-6E1423.svg" alt="Tier 2: Open Tool and Benchmark" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1C1113.svg" alt="License: MIT" /></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-1C1113.svg" alt="Python 3.10+" /></a>
   <a href="https://reveriemode.org"><img src="https://img.shields.io/badge/Reverie%20Mode-reveriemode.org-100306.svg" alt="Reverie Mode" /></a>
 </p>
@@ -22,7 +23,12 @@
 
 ## Overview
 
-Every memory run in Google's public 105-qubit Willow surface-code archive (Zenodo 13273331, 420 runs, 21M shots) stores 50,000 shots as ten contiguous 5,000-shot blocks initialized in five starting data-qubit bitstrings (preparation words) and their bitwise complements $(w_k, \bar{w}_k)$. Crossing a word-pair boundary switches the prepared check-qubit bitstring and advances clock time together, yet recent noise-estimation and decoder studies fit full files or use even/odd and random splits without testing unseen words.
+> **Verification & Scope (`Tier 2: Open Tool & Benchmark`)**
+> - **Verified in this repository:** Reusable Willow preparation-word split builder (`S0..S5 LOPO` and time-matched `LSO`), per-run and per-pair saved metrics across `364` runs (`196` fitted-DEM runs, `48` compact neural runs), `8` unit tests, and `899` table-to-JSON assertions (`uv run pytest -v -rs && uv run python scripts/07_verify_paper_tables.py`).
+> - **Not peer-reviewed or externally replicated:** Released as a Reverie Mode Tier 2 benchmark and offline audit suite on Google's public Zenodo `13273331` archive.
+> - **Where this stops holding:** All `364` runs sit on `14` physical patches (`9` `d=3`, `4` `d=5`, `1` `d=7`) of **one Willow chip**; `7` of `126` `d=3` fitted-DEM runs repeat a preparation pair by chance across durations; `5` of `9` compact neural cells are constrained by matching-anchor flip ceilings (`12/48` neural runs have `3` seeds, `36/48` have `1`); short-depth `R = 10, d = 7` is inconclusive; and `AlphaQubit`, `GSMD`, likelihood DEMs, and past-only multi-shot decoders are untested.
+
+Every memory run in Google's public 105-qubit Willow surface-code archive (Zenodo 13273331, 420 runs, 21M shots across 14 patches on one chip) stores 50,000 shots as ten contiguous 5,000-shot blocks initialized in five starting data-qubit bitstrings (preparation words) and their bitwise complements $(w_k, \bar{w}_k)$. Crossing a word-pair boundary switches the prepared check-qubit bitstring and advances clock time together, yet recent noise-estimation and decoder studies fit full files or use even/odd and random splits without testing unseen words.
 
 **Short answer: early syndromes shift, and tested fitted-model scores move very little.** Across all 364 official benchmark runs (18.2M shots), word switching shifts early-round static commuting check qubits (2% to 3% of bulk detectors), whereas non-word drift and boundary shifts dominate full runs under an exploratory equal-lag attribution. Across five tested moment-based detector error model (DEM) estimators (196 runs, 9.8M shots), Even/Odd and unseen-word Leave-One-Pair-Out (LOPO) splits agree within 0.25% pooled (95% CIs up to 0.49%) and 0.35% per cycle on the four primary modes under the `F_0 <= 1` fit cap (0.42% including exploratory within-block, 95% CIs up to 0.82%), with one inconclusive two-run exception at `R = 10, d = 7` (+1.49% vs. Even/Odd, +0.69% vs. time-matched LSO). Large neural decoders such as AlphaQubit and GSMD, likelihood DEMs, and past-only multi-shot decoders remain untested here.
 
@@ -105,7 +111,7 @@ For full end-to-end execution commands, Zenodo 13273331 download checksums, figu
   title         = {Unseen-Word Decoding on Google's Willow Archive: Early Syndrome Shifts and Bounded Fitted-Model Score Changes},
   author        = {Khan, Mohammed Sameer},
   year          = {2026},
-  howpublished  = {Reverie Mode Technical Report RM-PHY-QM-004},
+  howpublished  = {Reverie Mode Tier 2 Open Tool and Benchmark RM-PHY-QM-004},
   url           = {https://reveriemode.org/research/quantum/004-willow-word-split-audit}
 }
 ```
