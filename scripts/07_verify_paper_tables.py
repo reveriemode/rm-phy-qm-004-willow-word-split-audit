@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -329,6 +330,11 @@ def main() -> None:
     ]
     _assert_in("Sec5.2 A2-Pair matched48 eps gap", f"${_r(a2p_gaps[0], 1, True)}\\%, {_r(a2p_gaps[1], 1, True)}\\%, {_r(a2p_gaps[2], 1, True)}\\%$")
     _assert_in("AppB R=1 corr p", f"$p = {_r(supp['pilot_and_r01_notes']['r01_pearson_p'], 2)}$")
+
+    sys.path.insert(0, str(root / "scripts"))
+    from importlib import import_module
+    for label in import_module("08_verify_audit_provenance").verify_audit_provenance(root):
+        checks.append((label, True, "saved-row provenance"))
 
     failed = [c for c in checks if not c[1]]
     print(f"TABLE & HYGIENE VERIFIER: {len(checks) - len(failed)} / {len(checks)} PASSED")

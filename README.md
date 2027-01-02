@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/poster-1600x900.png" alt="Reverie Mode RM-PHY-QM-004: Is There Train/Test Leakage in Google's Willow Data?" width="100%" />
+  <img src="assets/poster-1600x900.png" alt="Reverie Mode RM-PHY-QM-004: Unseen-Word Decoding on Google's Willow Archive" width="100%" />
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 
 Every memory run in Google's public 105-qubit Willow surface-code archive (Zenodo 13273331, 420 runs, 21M shots) stores 50,000 shots as ten contiguous 5,000-shot blocks initialized in five starting data-qubit bitstrings (preparation words) and their bitwise complements $(w_k, \bar{w}_k)$. Crossing a word-pair boundary switches the prepared check-qubit bitstring and advances clock time together, yet recent noise-estimation and decoder studies fit full files or use even/odd and random splits without testing unseen words.
 
-**Short answer: early syndromes shift, fitted error-model scores do not.** Across all 364 official benchmark runs (18.2M shots), word switching dominates early-round variance on static commuting check qubits (2% to 3% of bulk detectors), whereas non-word drift dominates full runs. Across five tested moment-based detector error model (DEM) estimators (196 runs, 9.8M shots), Even/Odd and unseen-word Leave-One-Pair-Out (LOPO) splits agree within 0.25% pooled (0.35% per cycle on primary modes, 95% CIs up to 0.49% and 0.82%), while large neural decoders such as AlphaQubit and GSMD remain untested under LOPO.
+**Short answer: early syndromes shift, and tested fitted-model scores move very little.** Across all 364 official benchmark runs (18.2M shots), word switching shifts early-round static commuting check qubits (2% to 3% of bulk detectors), whereas non-word drift and boundary shifts dominate full runs under an exploratory equal-lag attribution. Across five tested moment-based detector error model (DEM) estimators (196 runs, 9.8M shots), Even/Odd and unseen-word Leave-One-Pair-Out (LOPO) splits agree within 0.25% pooled (95% CIs up to 0.49%) and 0.35% per cycle on the four primary modes under the `F_0 <= 1` fit cap (0.42% including exploratory within-block, 95% CIs up to 0.82%), with one inconclusive two-run exception at `R = 10, d = 7` (+1.49% vs. Even/Odd, +0.69% vs. time-matched LSO). Large neural decoders such as AlphaQubit and GSMD, likelihood DEMs, and past-only multi-shot decoders remain untested here.
 
 > **New to surface-code memory logs?** Read the visual overview and self-contained 8-lesson interactive course on [reveriemode.org/research/quantum/004-willow-word-split-audit](https://reveriemode.org/research/quantum/004-willow-word-split-audit).
 
@@ -32,10 +32,10 @@ Every memory run in Google's public 105-qubit Willow surface-code archive (Zenod
 
 ## Key Findings
 
-1. **Early word shifts vs. full-run hardware drift.** Switching the preparation word lifts early-round (`t in [1, 10]`) static commuting check rates by +1.409, +1.080, and +1.072 percentage points across d = 3, 5, 7 (24 of 24 role-switching qubits positive denominator-weighted, 23 of 24 unweighted, driven by readout asymmetry once check weight is matched on weight-4 checks), while alternating checks stay near zero (+0.035, +0.013, -0.008 pp). That contrast halves every 8.4 to 12.1 cycles. Under an exploratory complement-invariant equal-lag decomposition, word switching explains 89.6%, 75.8%, and 67.6% of systematic variance inside that narrow early-static slice (1.92% to 2.88% of bulk detectors), while over full bulk runs (`t in [2, R-1]`, all checks) non-word drift and boundary shifts explain 81.1% to nearly all variance (112.8% point estimate at d = 7).
-2. **Global split equivalence on five tested moment-based DEMs.** Across 196 runs (9.8M shots, 7 of 13 benchmark durations), Even/Odd and unseen-word LOPO point estimates agree within 0.25% pooled (0.35% per cycle on primary modes, 0.42% including the exploratory within-block mode, 95% CIs up to 0.49% pooled and 0.82% per cycle), and full-file in-sample DEM fits stay within 0.55%. All 12 pre-specified DEM cells pass Rao-Wu Holm equivalence tests (all 21 primary cells pass when combining the 12 DEM and 9 neural cells, `p = 0.0021`), with zero Holm-significant positive leakage (`A2-Hyp` matches shipped `Corr-SI1000` at 0.848%, 0.444%, and 0.232% per cycle vs. 0.845%, 0.446%, and 0.228%).
-3. **Compact neural bounds and open large-decoder scope.** Across 48 neural runs (2.4M shots), compact anchored `B-Guided` Co-GRU and Tier-C post-decoders stay within 0.6% (`C2-MLP` inflates +15.54% log-ratio in-sample at d = 3), though in 5 of 9 primary cells too few predictions change vs. `MWPM-2p` for equivalence to fail easily. Likelihood-based DEMs and sub-matching large neural decoders (AlphaQubit, GSMD) remain open for separate LOPO audits, and short-depth R = 10, d = 7 uncertainty remains wider (3 of 5 `t_8` CIs cross +/-2.5%).
-4. **Minimal causal word-conditioning gain and localized round-1 transient.** Under LOPO, conditioning pairwise DEMs on causal raw check readings (terminal data masked) or exact stabilizer frames lowers error by at most 0.08% (95% CIs up to 0.24%, 6-test Holm improvement `p = 0.154`), while adding those channels to 20k-shot `Co-GRU` fine-tuning worsens error (+0.02% to +0.38%, 5 of 9 distance-by-arm cells significantly worse after 9-test two-sided Holm). Exploratory checks also isolate a round-1 non-commuting `S_rand` jump (29.4x, 68.1x, 44.0x, e.g., check `(5,11)` in d = 7/Z toggling 79.87% vs. 20.69%) verified directly in Google's shipped `detection_events.b8`.
+1. **Early word shifts vs. full-run hardware drift.** Switching the preparation word lifts early-round (`t in [1, 10]`) static commuting check rates by +1.409, +1.080, and +1.072 percentage points across d = 3, 5, 7 (24 of 24 role-switching qubits positive denominator-weighted, 23 of 24 unweighted), while alternating checks stay near zero (+0.035, +0.013, -0.008 pp). That contrast halves every 8.4 to 12.1 cycles. Within a first-order readout/reset response model, weight-4 matched contrasts are readout-like while shared-qubit `R = 1` calibration correlation stays inconclusive (`r = 0.210, p = 0.22`), so binary logs alone do not isolate one physical cause. Under an exploratory complement-invariant decomposition, word switching accounts for 89.6%, 75.8%, and 67.6% of systematic variance inside the early-static slice (1.92% to 2.88% of bulk detectors), while over full bulk runs (`t in [2, R-1]`, all checks) non-word drift and boundary shifts account for 81.1% to nearly all variance (112.8% point estimate at d = 7).
+2. **Global split equivalence on five tested moment-based DEMs.** Across 196 runs (9.8M shots, 7 of 13 benchmark durations), Even/Odd and unseen-word LOPO point estimates agree within 0.25% pooled (0.35% per cycle on the four primary modes under `F_0 <= 1` clamping, 0.42% including exploratory within-block, 95% CIs up to 0.49% pooled and 0.82% per cycle), and full-file in-sample DEM fits stay within 0.55% of Even/Odd. All 12 pre-specified DEM cells pass Rao-Wu Holm equivalence tests (all 21 primary cells pass when combining the 12 DEM and 9 neural cells, `p = 0.0021`), while short-depth `R = 10, d = 7` remains inconclusive (+1.49% on `A1-Pair-Mix` vs. Even/Odd, +0.69% vs. LSO, 3 of 5 `t_8` CIs crossing +/-2.5%).
+3. **Compact neural bounds and open large-decoder scope.** Across 48 neural runs (2.4M shots), compact anchored `B-Guided` Co-GRU (trailing shipped `Corr-SI1000` by 4.3% to 5.5% per cycle) and Tier-C post-decoders stay within 0.6% in point estimates (95% CIs to -0.87%, `C2-MLP` inflates +15.54% log-ratio in-sample at d = 3), though in 5 of 9 primary cells too few predictions change vs. `MWPM-2p` for equivalence to be informative. Likelihood-based DEMs, sub-matching large neural decoders (AlphaQubit, GSMD), and past-only multi-shot decoders remain untested here.
+4. **Bounded single-shot word conditioning and open multi-shot detectability.** Reusing the 112 Tier-A files at `R in {10, 30, 50, 90}` (none at `R >= 130`), single-shot out-of-pair conditioning with within-pair summaries lowers one pairwise DEM's error by at most 0.08% against the word-blind baseline (95% CIs up to 0.24%, up to 0.17% vs. a post-stratified baseline), while adding those channels to 24 `Co-GRU` runs worsens error (+0.02% to +0.38%). Per-ancilla word-bit classification still reaches 73.2% to 84.7% over 250-shot windows (50% chance), keeping past-only multi-shot decoding open. Exploratory checks also isolate a round-1 non-commuting `S_rand` jump (29.4x, 68.1x, 44.0x, e.g., check `(5,11)` in d = 7/Z toggling 79.87% vs. 20.69%) verified directly in Google's shipped `detection_events.b8`.
 
 ---
 
@@ -68,11 +68,11 @@ Requires Python 3.10+ and [`uv`](https://docs.astral.sh/uv/).
 # 1. Install pinned environment
 uv sync --extra dev
 
-# 2. Run 6 unit + zero-logical-leak tests and lint
-uv run pytest -q
+# 2. Run 8 unit, provenance, and zero-logical-leak tests and lint (0 skips with archive present)
+uv run pytest -v -rs
 uv run ruff check src scripts tests
 
-# 3. Verify every formatted table cell, prose digit, and monotonic reference (263 assertions)
+# 3. Verify every formatted table cell, prose digit, monotonic reference, and saved-row provenance (899 assertions)
 uv run python scripts/07_verify_paper_tables.py
 
 # 4. Run archive integrity, 420-run word layout, and parity sanity check (requires Zenodo zip)
@@ -90,7 +90,7 @@ For full end-to-end execution commands, Zenodo 13273331 download checksums, figu
 ├── docs/                     # Codebase documentation (ARCHITECTURE.md, REPRODUCTION.md)
 ├── paper/                    # LaTeX source (main.tex, references.bib, figures/*.pdf, main.pdf)
 ├── src/willow_word_audit/    # Core package (io, circuit_physics, rq1, splits, dem, neural, stats)
-├── scripts/                  # Deterministic experiment, analysis, figure, and verifier scripts (00..07)
+├── scripts/                  # Deterministic experiment, analysis, figure, and verifier scripts (00..08)
 ├── configs/                  # Pre-specified experiment grids (retired R=13 pilot + main benchmark)
 ├── results/                  # Locked RFC-8259 JSON metrics (retired R=13 pilot slice in kill_test/, main/)
 └── tests/                    # Core math, split-budget, and zero-logical-leak unit tests
@@ -102,7 +102,7 @@ For full end-to-end execution commands, Zenodo 13273331 download checksums, figu
 
 ```bibtex
 @misc{khan2026willowwords,
-  title         = {Is There Train/Test Leakage in Google's Willow Data? Preparation Bitstrings Shift Early Syndromes but Not Fitted Error-Model Scores},
+  title         = {Unseen-Word Decoding on Google's Willow Archive: Early Syndrome Shifts and Bounded Fitted-Model Score Changes},
   author        = {Khan, Mohammed Sameer},
   year          = {2026},
   howpublished  = {Reverie Mode Technical Report RM-PHY-QM-004},

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or paper in your research, please cite it using the metadata below."
-title: "Is There Train/Test Leakage in Google's Willow Data? Preparation Bitstrings Shift Early Syndromes but Not Fitted Error-Model Scores"
+title: "Unseen-Word Decoding on Google's Willow Archive: Early Syndrome Shifts and Bounded Fitted-Model Score Changes"
 type: software
 authors:
   - family-names: "Khan"
@@ -16,7 +16,7 @@ preferred-citation:
     - family-names: "Khan"
       given-names: "Mohammed Sameer"
       affiliation: "Reverie Mode"
-  title: "Is There Train/Test Leakage in Google's Willow Data? Preparation Bitstrings Shift Early Syndromes but Not Fitted Error-Model Scores"
+  title: "Unseen-Word Decoding on Google's Willow Archive: Early Syndrome Shifts and Bounded Fitted-Model Score Changes"
   year: 2026
   institution:
     name: "Reverie Mode"

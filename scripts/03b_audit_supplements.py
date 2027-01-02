@@ -75,6 +75,8 @@ def _rao_wu_pair_boot(
         "n_errors_b": round(sb),
         "diff_errors": round(sa - sb),
         "log_ratio_pct": float(100.0 * obs),
+        "n_pairs": int(n_pairs),
+        "rw_scale": float(rw_scale),
         "rel_diff_pct": float(100.0 * (sa - sb) / max(sb, 1e-12)),
         "se_rw_pct": float(100.0 * se),
         "ci95_lo_pct": float(100.0 * lo95),

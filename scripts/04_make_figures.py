@@ -103,11 +103,11 @@ def make_fig0_mechanism(pdf_dir: Path, svg_dir: Path) -> None:
     ax.text(0.0, 9.35, "B. XZZX Check-Qubit Classes", fontsize=8.0, fontweight="bold", color=C_MAROON)
     boxes_b = [
         (6.2, C_MAROON, "Static $S_{\\mathrm{comm}}$ (w2 & w4)",
-         "Fixed bit $y_a$; shifts $\\propto (\\Delta R{+} \\Delta T)\\lambda_a^{t-1}$"),
+         "Fixed bit $y_a$, shifts $\\propto (\\Delta R{+} \\Delta T)\\lambda_a^{t-1}$"),
         (3.2, C_TEAL, "Alternating $S_{\\mathrm{comm}}$ (w4)",
-         "Flips 0,1,0,1; 0 marg. ($t{\\geq}2$); $A{=}\\Delta R{-}\\Delta T$"),
+         "Flips 0,1,0,1, 0 marg. ($t{\\geq}2$), $A{=}\\Delta R{-}\\Delta T$"),
         (0.2, C_SLATE, "Non-Commuting $S_{\\mathrm{rand}}$",
-         "Clean $t{\\geq}2$ control; 0 bulk comp. shift"),
+         "Clean $t{\\geq}2$ control, 0 bulk comp. shift"),
     ]
     for y0, col, title, desc in boxes_b:
         rect = patches.FancyBboxPatch(
@@ -501,7 +501,7 @@ def make_fig4_rq3_and_scaling(summary: dict, supp: dict, pdf_dir: Path, svg_dir:
     ax.set_xticks(x)
     ax.set_xticklabels(["d=3", "d=5", "d=7"])
     ax.set_ylabel("LOPO Log-Ratio vs. R0 (%)")
-    ax.set_title("B. Causal Calibration (Neg. = Better)")
+    ax.set_title("B. Word Conditioning (Neg. = Better)")
     ax.set_ylim(-0.28, 0.88)
     ax.legend(frameon=False, loc="upper right", ncol=2, handlelength=0.9, columnspacing=0.45, labelspacing=0.18)
 
